@@ -3,30 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>두각학원 1월 겨울방학특강 조교 지원 · 신재훈수학</title>
+  <title>두각학원 1월 겨울방학특강 조교지원 · 신재훈수학</title>
   <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 현장 클리닉 조교 지원서">
-  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교 지원">
+  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교지원">
   <meta property="og:description" content="신재훈수학 · 두각학원 1월 겨울방학특강 조교 모집 지원서">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
-      --bg: #F2F6FA;
-      --navy: #1B1E45;
-      --navy-hover: #131636;
-      --navy-tint: #EEF1F8;
-      --sub: #5A5F82;
-      --muted: #8A90AB;
+      --bg: #F4F4F1;
       --card: #FFFFFF;
-      --line: #E4E8F0;
-      --edge: #C9CFE0;
-      --err: #C62F3A;
-      --err-bg: #FDF2F3;
-      --closed-bg: #F7F9FC;
-      --stamp: #D64545;
-      --ok: #166534;
-      --ok-bg: #ECFDF3;
+      --surface: #F8F8F6;
+      --ink: #18181B;
+      --ink-hover: #27272A;
+      --ink-soft: #3F3F46;
+      --sub: #63636B;
+      --muted: #9A9AA2;
+      --line: #E5E5E0;
+      --edge: #D4D4CE;
+      --tint: #F5F5F4;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --closed-bg: #F7F7F5;
+      --stamp: #DC2626;
+      --ok: #15803D;
+      --shadow: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
     }
 
     *, *::before, *::after {
@@ -41,8 +43,8 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--navy);
-      font: 400 16px/1.55 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      font: 400 15.5px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       letter-spacing: -0.015em;
       word-break: keep-all;
     }
@@ -55,23 +57,41 @@
     .wrap {
       max-width: 780px;
       margin: 0 auto;
-      padding: 28px 16px 72px;
+      padding: 24px 16px 80px;
     }
 
     @media (min-width: 640px) {
       .wrap {
-        padding: 40px 20px 88px;
+        padding: 40px 20px 96px;
       }
     }
 
-    /* Header */
-    .top {
+    /* Hero Title Card */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 26px 28px 28px;
+      }
+    }
+
+    .hero-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
     }
 
     .brand {
@@ -80,123 +100,132 @@
     }
 
     .brand img {
-      height: 36px;
+      height: 34px;
       width: auto;
       display: block;
     }
 
     @media (min-width: 640px) {
       .brand img {
-        height: 44px;
+        height: 40px;
       }
     }
 
-    .meta {
-      display: grid;
-      grid-template-columns: auto auto;
-      column-gap: 12px;
-      row-gap: 2px;
-      font-size: 14px;
-      line-height: 1.5;
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13.5px;
+      line-height: 1.4;
       margin-left: auto;
     }
 
-    .meta .mk {
+    .contact-pill .ck {
       color: var(--sub);
-      font-weight: 500;
+      font-weight: 600;
+      padding-right: 9px;
+      border-right: 1px solid var(--edge);
     }
 
-    .meta .mv {
-      color: var(--navy);
+    .contact-pill .cv {
+      color: var(--ink);
       font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 8px;
+      row-gap: 2px;
     }
 
-    .meta .mv a:hover {
+    .contact-pill .cv a:hover {
       text-decoration: underline;
     }
 
-    .head {
-      padding-bottom: 16px;
-      border-bottom: 2px solid var(--navy);
-      margin-bottom: 20px;
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
     }
 
-    .eyebrow {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--sub);
+    .eyebrow-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
     }
 
-    .head h1 {
+    .hero h1 {
       margin: 0;
-      font-size: 25px;
-      line-height: 1.28;
+      font-size: 24px;
+      line-height: 1.3;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--navy);
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
     @media (min-width: 640px) {
-      .head h1 {
-        font-size: 32px;
+      .hero h1 {
+        font-size: 31px;
       }
     }
 
-    /* Top Summary Info Table */
-    .info {
+    /* Separated Guideline Cards */
+    .guide-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .guide-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 34px;
+      padding: 18px 18px;
+      box-shadow: var(--shadow);
     }
 
-    .info-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      border-top: 1px solid var(--line);
-    }
-
-    .info-row:first-child {
-      border-top: 0;
-    }
-
-    @media (min-width: 600px) {
-      .info-row {
-        grid-template-columns: 112px 1fr;
+    @media (min-width: 640px) {
+      .guide-card {
+        padding: 20px 24px;
       }
     }
 
-    .info-row .k {
-      background: #F7F9FC;
-      padding: 12px 16px 8px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
+    .guide-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
 
-    @media (min-width: 600px) {
-      .info-row .k {
-        background: var(--bg);
-        padding: 16px 18px;
-        border-right: 1px solid var(--line);
-      }
+    .guide-bar {
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--ink);
+      flex-shrink: 0;
     }
 
-    .info-row .v {
-      padding: 12px 16px 16px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--navy);
-    }
-
-    @media (min-width: 600px) {
-      .info-row .v {
-        padding: 15px 20px;
-      }
+    .guide-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
     }
 
     .bul {
@@ -204,55 +233,66 @@
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 6px;
+      gap: 7px;
+      font-size: 15px;
+      line-height: 1.6;
     }
 
     .bul li {
       position: relative;
       padding-left: 14px;
+      color: var(--ink-soft);
       font-weight: 500;
     }
 
     .bul li::before {
-      content: "•";
+      content: "–";
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--sub);
+      color: var(--muted);
       font-weight: 700;
     }
 
     .tag-req,
     .tag-pref {
       display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-right: 2px;
+      line-height: 1.45;
+      margin-right: 4px;
+      vertical-align: 1px;
     }
 
     .tag-req {
-      color: var(--navy);
+      background: var(--ink);
+      color: #FFFFFF;
     }
 
     .tag-pref {
-      color: var(--sub);
+      background: #ECECE8;
+      color: var(--ink-soft);
     }
 
-    /* Numbered Sections */
+    /* Form Sections */
     form {
       counter-reset: sec;
     }
 
     .sec {
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .sec-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
+      padding: 0 2px;
     }
 
     .sec-head h2 {
@@ -261,21 +301,23 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
       letter-spacing: -0.02em;
     }
 
     .sec-head h2::before {
-      content: counter(sec);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--navy);
+      content: "0" counter(sec);
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--ink);
       color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -293,15 +335,16 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px 16px;
+      box-shadow: var(--shadow);
     }
 
     @media (min-width: 640px) {
       .card {
-        padding: 22px 22px;
+        padding: 24px 24px;
       }
     }
 
-    /* Fields & Grids */
+    /* Inputs & Grids */
     .stack {
       display: grid;
       gap: 18px;
@@ -328,7 +371,7 @@
 
     .label-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 6px;
     }
 
@@ -336,13 +379,16 @@
     .lbl {
       font-size: 14px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .req {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #EFEFEB;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     input[type="text"],
@@ -351,11 +397,11 @@
       width: 100%;
       border: 1px solid var(--edge);
       border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--navy);
+      background: var(--surface);
+      color: var(--ink);
       font: inherit;
-      font-size: 16px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 15.5px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       appearance: none;
     }
 
@@ -379,16 +425,17 @@
 
     input:focus,
     textarea:focus {
-      outline: 2px solid var(--navy);
-      outline-offset: -1px;
-      border-color: var(--navy);
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
     }
 
     .invalid input,
     .invalid textarea,
-    .invalid .slots-wrap,
     .invalid .note {
       border-color: var(--err) !important;
+      background: #FFFFFF;
     }
 
     .err-msg {
@@ -406,17 +453,17 @@
     .sep {
       border: 0;
       border-top: 1px solid var(--line);
-      margin: 20px 0;
+      margin: 22px 0;
     }
 
-    /* Section 2: Available Time Slots */
+    /* Section 2: Ticket-Style Schedule Cards */
     .slots {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 620px) {
       .slots {
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
@@ -438,70 +485,83 @@
 
     .slot .in {
       height: 100%;
-      min-height: 92px;
       border: 1.5px solid var(--edge);
-      border-radius: 12px;
-      padding: 14px 16px;
-      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .slot-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    @media (min-width: 560px) {
-      .slot .in {
-        min-height: 192px;
-        padding: 18px 12px 16px;
-        flex-direction: column;
-        justify-content: space-between;
-        text-align: center;
-      }
-    }
-
-    .slot-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    @media (min-width: 560px) {
-      .slot-info {
-        align-items: center;
-        gap: 5px;
-      }
-    }
-
-    .slot-day {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .slot-time {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--sub);
-      font-variant-numeric: tabular-nums;
+      gap: 8px;
     }
 
     .slot-subj {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 2px;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 6px;
-      background: var(--bg);
-      color: var(--navy);
-      font-size: 13px;
+      background: #E8E8E3;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--edge);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .chk-box svg {
+      width: 12px;
+      height: 12px;
+      stroke: #FFFFFF;
+      stroke-width: 2.8;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.12s ease;
+    }
+
+    .slot-mid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .slot-day {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .slot-time {
+      font-size: 14.5px;
       font-weight: 700;
-      width: fit-content;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
     }
 
     .slot-period {
-      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--edge);
       font-size: 12.5px;
       font-weight: 500;
       line-height: 1.45;
@@ -513,59 +573,36 @@
       display: none;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 620px) {
       .slot-br {
         display: inline;
       }
     }
 
-    .chk-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1.5px solid var(--edge);
-      background: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-    }
-
-    .chk-box svg {
-      width: 13px;
-      height: 13px;
-      stroke: #FFFFFF;
-      stroke-width: 2.6;
-      fill: none;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: all 0.12s ease;
-    }
-
     .slot:hover:not(.closed) .in {
-      border-color: var(--navy);
+      background: #FFFFFF;
+      border-color: var(--ink);
     }
 
     .slot input:focus-visible + .in {
-      outline: 2px solid var(--navy);
+      outline: 2px solid var(--ink);
       outline-offset: 2px;
     }
 
     .slot input:checked + .in {
-      border-color: var(--navy);
-      background: var(--navy-tint);
-      box-shadow: inset 0 0 0 0.5px var(--navy);
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink), 0 4px 12px rgba(24, 24, 27, 0.07);
     }
 
     .slot input:checked + .in .slot-subj {
-      background: var(--navy);
+      background: var(--ink);
       color: #FFFFFF;
     }
 
     .slot input:checked + .in .chk-box {
-      background: var(--navy);
-      border-color: var(--navy);
+      background: var(--ink);
+      border-color: var(--ink);
     }
 
     .slot input:checked + .in .chk-box svg {
@@ -581,7 +618,7 @@
       background: var(--closed-bg);
       border-style: dashed;
       border-color: var(--edge);
-      color: var(--muted);
+      opacity: 0.72;
     }
 
     .slot.closed .slot-day,
@@ -592,13 +629,12 @@
     }
 
     .stamp {
-      padding: 3px 10px;
-      border: 2px solid var(--stamp);
-      border-radius: 4px;
+      padding: 2px 8px;
+      border: 1.5px solid var(--stamp);
+      border-radius: 5px;
       color: var(--stamp);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      transform: rotate(-6deg);
       letter-spacing: 0.02em;
     }
 
@@ -610,7 +646,7 @@
 
     .crow {
       display: grid;
-      grid-template-columns: 24px 1fr;
+      grid-template-columns: 26px 1fr;
       gap: 8px;
       align-items: start;
     }
@@ -641,8 +677,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--sub);
     }
 
@@ -677,14 +713,14 @@
 
     .fbtn {
       margin-top: 4px;
-      min-height: 46px;
-      padding: 0 18px;
-      border: 1.5px solid var(--navy);
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1.5px solid var(--ink);
       border-radius: 10px;
       background: #FFFFFF;
-      color: var(--navy);
+      color: var(--ink);
       font: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -696,7 +732,7 @@
     }
 
     .fbtn:hover {
-      background: var(--navy-tint);
+      background: var(--tint);
     }
 
     .count-row {
@@ -713,8 +749,8 @@
 
     /* Section 4: Privacy Consent */
     .note {
-      background: var(--bg);
-      border: 1px solid transparent;
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px;
     }
@@ -742,13 +778,13 @@
 
     .note dd {
       margin: 0;
-      color: var(--navy);
+      color: var(--ink-soft);
     }
 
     .note hr {
       border: 0;
-      border-top: 1px solid var(--edge);
-      margin: 14px 0;
+      border-top: 1px solid var(--line);
+      margin: 15px 0;
     }
 
     .consent-ask {
@@ -766,38 +802,83 @@
     }
 
     .consent-ask b {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .radios {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 8px;
     }
 
     .radio-lbl {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--navy);
+      position: relative;
       cursor: pointer;
     }
 
     .radio-lbl input[type="radio"] {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      accent-color: var(--navy);
-      cursor: pointer;
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1.5px solid var(--edge);
+      background: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+    }
+
+    .radio-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--edge);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radio-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      opacity: 0;
+    }
+
+    .radio-lbl input[type="radio"]:checked + .radio-chip {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .radio-lbl input[type="radio"]:checked + .radio-chip .radio-dot {
+      border-color: #FFFFFF;
+    }
+
+    .radio-lbl input[type="radio"]:checked + .radio-chip .radio-dot::after {
+      opacity: 1;
+    }
+
+    .radio-lbl input[type="radio"]:focus-visible + .radio-chip {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* Submit Button & Status */
     .submit {
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     .btn {
@@ -805,17 +886,23 @@
       min-height: 56px;
       border: 0;
       border-radius: 12px;
-      background: var(--navy);
+      background: var(--ink);
       color: #FFFFFF;
       font: inherit;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      background: var(--navy-hover);
+      background: var(--ink-hover);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
     .btn:disabled {
@@ -843,11 +930,12 @@
     .done-card {
       display: none;
       background: var(--card);
-      border: 1.5px solid var(--navy);
+      border: 1.5px solid var(--ink);
       border-radius: 16px;
       padding: 36px 24px;
       text-align: center;
       margin-top: 24px;
+      box-shadow: var(--shadow);
     }
 
     .done-card.show {
@@ -858,7 +946,7 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: var(--navy);
+      background: var(--ink);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
@@ -870,7 +958,7 @@
       margin: 0 0 8px;
       font-size: 22px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .done-card p {
@@ -885,7 +973,8 @@
       text-align: left;
       max-width: 480px;
       margin: 0 auto;
-      background: var(--bg);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 14px 18px;
       font-size: 14px;
@@ -905,75 +994,80 @@
     }
 
     .done-summary span:last-child {
-      color: var(--navy);
+      color: var(--ink);
       font-weight: 600;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- 상단 로고 및 문의처 -->
-    <div class="top">
-      <div class="brand">
-        <img src="assets/logo.png" alt="신재훈수학 SHINJAEHOONMATH">
+    <!-- 상단 히어로 배너 카드 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="assets/logo.png" alt="신재훈수학 SHINJAEHOONMATH">
+        </div>
+        <div class="contact-pill" aria-label="문의 안내">
+          <span class="ck">문의</span>
+          <span class="cv">
+            <a href="tel:010-8782-1068">010-8782-1068</a>
+            <span>· 두각학원 신재훈T</span>
+          </span>
+        </div>
       </div>
-      <div class="meta" aria-label="문의 안내">
-        <span class="mk">문의</span>
-        <span class="mv"><a href="tel:010-8782-1068">010-8782-1068</a><br>두각학원 신재훈T</span>
-      </div>
-    </div>
 
-    <!-- 페이지 제목 -->
-    <header class="head">
-      <p class="eyebrow">신재훈수학 · 현장 클리닉 조교 채용</p>
-      <h1>두각학원 1월 겨울방학특강 조교 지원서</h1>
+      <span class="eyebrow-chip">신재훈수학 · 현장 클리닉 조교 채용</span>
+      <h1>두각학원 1월 겨울방학특강 조교지원</h1>
     </header>
 
-    <!-- 상단 모집 요강 요약표 -->
-    <section class="info" aria-label="모집 안내">
-      <div class="info-row">
-        <div class="k">지원 자격</div>
-        <div class="v">
-          <ul class="bul">
-            <li><span class="tag-req">(필수 사항)</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리있게 설명 가능하신&nbsp;분</li>
-            <li><span class="tag-req">(필수 사항)</span> 아래 스케줄에서 결근 없이 근무 가능하신&nbsp;분</li>
-            <li><span class="tag-pref">(우대 사항)</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분</li>
-            <li><span class="tag-pref">(우대 사항)</span> 용모 단정하신&nbsp;분</li>
-          </ul>
+    <!-- 분리형 모집 요강 카드 3종 -->
+    <section class="guide-grid" aria-label="모집 안내">
+      <article class="guide-card">
+        <div class="guide-head">
+          <span class="guide-bar" aria-hidden="true"></span>
+          <h2 class="guide-title">지원 자격</h2>
         </div>
-      </div>
+        <ul class="bul">
+          <li><span class="tag-req">필수 사항</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리있게 설명 가능하신&nbsp;분</li>
+          <li><span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신&nbsp;분</li>
+          <li><span class="tag-pref">우대 사항</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분</li>
+          <li><span class="tag-pref">우대 사항</span> 용모 단정하신&nbsp;분</li>
+        </ul>
+      </article>
 
-      <div class="info-row">
-        <div class="k">채용 과정</div>
-        <div class="v">
-          <ul class="bul">
-            <li>서류 제출 후 면접 일정 조율 연락을 드립니다.</li>
-            <li>면접은 필수로 진행되며, 30분 내외로 진행됩니다.</li>
-            <li>면접은 지원 과목에 대한 즉문 즉답으로 진행됩니다. (고쟁이 Step2 난이도)</li>
-            <li>면접 진행 시 10,000원의 면접비가 지급됩니다.</li>
-            <li>면접 일자 및 장소 : 12월 13일 ~ 12월 24일 중 조율, 한티역 인근 두각학원</li>
-          </ul>
+      <article class="guide-card">
+        <div class="guide-head">
+          <span class="guide-bar" aria-hidden="true"></span>
+          <h2 class="guide-title">채용 과정</h2>
         </div>
-      </div>
+        <ul class="bul">
+          <li>서류 제출 후 면접 일정 조율 연락을 드립니다.</li>
+          <li>면접은 필수로 진행되며, 30분 내외로 진행됩니다.</li>
+          <li>면접은 지원 과목에 대한 즉문 즉답으로 진행됩니다. (고쟁이 Step2 난이도)</li>
+          <li>면접 진행 시 10,000원의 면접비가 지급됩니다.</li>
+          <li>면접 일자 및 장소 : 12월 13일 ~ 12월 24일 중 조율, 한티역 인근 두각학원</li>
+        </ul>
+      </article>
 
-      <div class="info-row">
-        <div class="k">근무 여건</div>
-        <div class="v">
-          <ul class="bul">
-            <li>시급은 15,000원입니다.</li>
-            <li>조교 1명 당 9명 내외의 학생이 배정됩니다. 학생들의 숙제, 교재, 퀴즈에서 질문을 받아주면&nbsp;됩니다.</li>
-            <li>숙제, 퀴즈의 정답과 해설은 미리 제공됩니다.</li>
-            <li>[대수] 과목의 경우 제 풀이법을 미리 학습 후 출근해주셔야 합니다. <br> (수능 1등급 실력 기준 30분~1시간&nbsp;소요)</li>
-            <li>근무 시간동안 핸드폰 사용이 제한됩니다.</li>
-            <li>2개 클리닉 이상 근무 시 중식 또는 석식 지원됩니다. (두각학원급식, 맛 괜찮습니다!)</li>
-          </ul>
+      <article class="guide-card">
+        <div class="guide-head">
+          <span class="guide-bar" aria-hidden="true"></span>
+          <h2 class="guide-title">근무 여건</h2>
         </div>
-      </div>
+        <ul class="bul">
+          <li>시급은 15,000원입니다.</li>
+          <li>조교 1명 당 9명 내외의 학생이 배정됩니다. 학생들의 숙제, 교재, 퀴즈에서 질문을 받아주면&nbsp;됩니다.</li>
+          <li>숙제, 퀴즈의 정답과 해설은 미리 제공됩니다.</li>
+          <li>[대수] 과목의 경우 제 풀이법을 미리 학습 후 출근해주셔야 합니다.<br>(수능 1등급 실력 기준 30분~1시간&nbsp;소요)</li>
+          <li>근무 시간동안 핸드폰 사용이 제한됩니다.</li>
+          <li>2개 클리닉 이상 근무 시 중식 또는 석식 지원됩니다. (두각학원 내 식당)</li>
+        </ul>
+      </article>
     </section>
 
     <!-- 지원서 입력 폼 -->
     <form id="applyForm" novalidate>
-      <!-- 1. 인적 사항 · 학력 -->
+      <!-- 01. 인적 사항 · 학력 -->
       <section class="sec" aria-labelledby="sec-personal">
         <div class="sec-head">
           <h2 id="sec-personal">인적 사항 · 학력</h2>
@@ -1044,7 +1138,7 @@
         </div>
       </section>
 
-      <!-- 2. 가능한 근무시간 -->
+      <!-- 02. 가능한 근무시간 -->
       <section class="sec" aria-labelledby="sec-slots">
         <div class="sec-head">
           <h2 id="sec-slots">가능한 근무시간</h2>
@@ -1058,7 +1152,7 @@
         </div>
       </section>
 
-      <!-- 3. 경력 · 자기소개 -->
+      <!-- 03. 경력 · 자기소개 -->
       <section class="sec" aria-labelledby="sec-career">
         <div class="sec-head">
           <h2 id="sec-career">경력 · 자기소개</h2>
@@ -1088,7 +1182,7 @@
         </div>
       </section>
 
-      <!-- 4. 확인과 동의 -->
+      <!-- 04. 확인과 동의 -->
       <section class="sec" aria-labelledby="sec-consent">
         <div class="sec-head">
           <h2 id="sec-consent">확인과 동의</h2>
@@ -1113,11 +1207,11 @@
                 <div class="radios" role="radiogroup" aria-label="개인정보 수집 이용 동의">
                   <label class="radio-lbl">
                     <input type="radio" name="consent" value="동의함">
-                    동의함
+                    <span class="radio-chip"><span class="radio-dot"></span>동의함</span>
                   </label>
                   <label class="radio-lbl">
                     <input type="radio" name="consent" value="동의하지 않음">
-                    동의하지 않음
+                    <span class="radio-chip"><span class="radio-dot"></span>동의하지 않음</span>
                   </label>
                 </div>
               </div>
@@ -1217,19 +1311,21 @@
         lbl.innerHTML = `
           <input type="checkbox" name="slots" value="${slot.value}" ${slot.closed ? "disabled" : ""}>
           <span class="in">
-            <span class="slot-info">
+            <span class="slot-top">
+              <span class="slot-subj">${slot.subject}</span>
+              ${
+                slot.closed
+                  ? `<span class="stamp">마감</span>`
+                  : `<span class="chk-box" aria-hidden="true">
+                       <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                     </span>`
+              }
+            </span>
+            <span class="slot-mid">
               <span class="slot-day">${slot.day}</span>
               <span class="slot-time">${slot.time}</span>
-              <span class="slot-subj">${slot.subject}</span>
-              ${periodHtml ? `<span class="slot-period">${periodHtml}</span>` : ""}
             </span>
-            ${
-              slot.closed
-                ? `<span class="stamp">마감</span>`
-                : `<span class="chk-box" aria-hidden="true">
-                     <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                   </span>`
-            }
+            ${periodHtml ? `<span class="slot-period">${periodHtml}</span>` : ""}
           </span>
         `;
         slotsContainer.appendChild(lbl);
