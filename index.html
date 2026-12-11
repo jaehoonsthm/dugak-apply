@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>두각학원 1월 겨울방학특강 조교지원 · 신재훈수학</title>
   <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 현장 클리닉 조교 지원서">
-  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교 지원">
+  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교지원">
   <meta property="og:description" content="신재훈수학 · 두각학원 1월 겨울방학특강 조교 모집 지원서">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -433,9 +433,61 @@
 
     .invalid input,
     .invalid textarea,
-    .invalid .note {
+    .invalid .note,
+    .invalid .seg-btn,
+    .invalid.solo-err .slot.is-nosolo .in {
       border-color: var(--err) !important;
       background: #FFFFFF;
+    }
+
+    /* Segmented Radio Buttons (Gender) */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-opt {
+      position: relative;
+      cursor: pointer;
+      display: block;
+    }
+
+    .seg-opt input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      height: 48px;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .seg-opt:hover .seg-btn {
+      border-color: var(--ink-soft);
+      background: #FFFFFF;
+    }
+
+    .seg-opt input[type="radio"]:checked + .seg-btn {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .seg-opt input[type="radio"]:focus-visible + .seg-btn {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
     .err-msg {
@@ -503,6 +555,13 @@
       gap: 8px;
     }
 
+    .slot-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .slot-subj {
       display: inline-flex;
       align-items: center;
@@ -513,6 +572,19 @@
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 800;
+    }
+
+    .slot-req {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .chk-box {
@@ -595,7 +667,7 @@
       box-shadow: 0 0 0 1px var(--ink), 0 4px 12px rgba(24, 24, 27, 0.07);
     }
 
-    .slot input:checked + .in .slot-subj {
+    .slot:not(.is-nosolo) input:checked + .in .slot-subj {
       background: var(--ink);
       color: #FFFFFF;
     }
@@ -1017,7 +1089,7 @@
       </div>
 
       <span class="eyebrow-chip">신재훈수학 · 현장 클리닉 조교 채용</span>
-      <h1>두각학원 1월 겨울방학특강 조교 지원서</h1>
+      <h1>두각학원 1월 겨울방학특강 조교지원</h1>
     </header>
 
     <!-- 분리형 모집 요강 카드 3종 -->
@@ -1029,7 +1101,7 @@
         </div>
         <ul class="bul">
           <li><span class="tag-req">필수 사항</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리 있게 설명 가능하신&nbsp;분</li>
-          <li><span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신&nbsp;분</li>
+          <li><span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신 분 (월수금 13:30 - 17:00 단독 지원&nbsp;불가)</li>
           <li><span class="tag-pref">우대 사항</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분</li>
           <li><span class="tag-pref">우대 사항</span> 용모 단정하신&nbsp;분</li>
         </ul>
@@ -1083,6 +1155,26 @@
               <p class="err-msg">이름을 입력해 주세요.</p>
             </div>
 
+            <div class="field" id="f-gender">
+              <div class="label-row">
+                <span class="lbl" id="lbl-gender">성별</span>
+                <span class="req">필수</span>
+              </div>
+              <div class="seg-group" role="radiogroup" aria-labelledby="lbl-gender">
+                <label class="seg-opt">
+                  <input type="radio" name="gender" value="남성">
+                  <span class="seg-btn">남성</span>
+                </label>
+                <label class="seg-opt">
+                  <input type="radio" name="gender" value="여성">
+                  <span class="seg-btn">여성</span>
+                </label>
+              </div>
+              <p class="err-msg">성별을 선택해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="g2">
             <div class="field" id="f-birth">
               <div class="label-row">
                 <label for="birth">출생 연도</label>
@@ -1091,9 +1183,7 @@
               <input type="text" id="birth" name="birth" inputmode="numeric" maxlength="4" autocomplete="bday-year" placeholder="예: 2006">
               <p class="err-msg">출생 연도 4자리를 숫자로 입력해 주세요. (예: 2006)</p>
             </div>
-          </div>
 
-          <div class="g2">
             <div class="field" id="f-phone">
               <div class="label-row">
                 <label for="phone">연락처</label>
@@ -1102,15 +1192,15 @@
               <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000">
               <p class="err-msg">연락받을 휴대폰 번호를 정확히 입력해 주세요.</p>
             </div>
+          </div>
 
-            <div class="field" id="f-region">
-              <div class="label-row">
-                <label for="region">거주 지역</label>
-                <span class="req">필수</span>
-              </div>
-              <input type="text" id="region" name="region" maxlength="60" placeholder="예: 서울시 강남구 · 시와 구까지">
-              <p class="err-msg">거주 지역(시·구)을 입력해 주세요.</p>
+          <div class="field" id="f-region">
+            <div class="label-row">
+              <label for="region">거주 지역</label>
+              <span class="req">필수</span>
             </div>
+            <input type="text" id="region" name="region" maxlength="60" placeholder="예: 서울시 강남구 · 시와 구까지">
+            <p class="err-msg">거주 지역(시·구)을 입력해 주세요.</p>
           </div>
 
           <div class="g2">
@@ -1142,12 +1232,12 @@
       <section class="sec" aria-labelledby="sec-slots">
         <div class="sec-head">
           <h2 id="sec-slots">가능한 근무시간</h2>
-          <span class="side">가능한 시간에 모두 표시해 주세요</span>
+          <span class="side">월수금 13:30 - 17:00 단독 지원 불가 · 다른 시간과 함께 선택</span>
         </div>
         <div class="card">
           <div class="field" id="f-slots">
             <div class="slots" id="slotsContainer"></div>
-            <p class="err-msg">가능한 근무시간을 최소 1개 이상 선택해 주세요.</p>
+            <p class="err-msg" id="slotsErrMsg">가능한 근무시간을 최소 1개 이상 선택해 주세요.</p>
           </div>
         </div>
       </section>
@@ -1195,7 +1285,7 @@
                 <dt>수집 목적</dt>
                 <dd>두각학원 1월 겨울방학특강 조교 채용 전형 진행과 지원자 연락</dd>
                 <dt>수집 항목</dt>
-                <dd>이름, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개</dd>
+                <dd>이름, 성별, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개</dd>
                 <dt>보유 기간</dt>
                 <dd>채용 전형이 끝난 날부터 3개월 보관한 뒤 파기</dd>
                 <dt>거부 권리</dt>
@@ -1258,6 +1348,7 @@
           subject: "대수",
           period: "1월 4일 ~ 1월 29일 : 12회차",
           value: "월수금 13:30 - 17:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
+          noSolo: true,
           closed: false
         },
         {
@@ -1267,6 +1358,7 @@
           subject: "대수",
           period: "1월 4일 ~ 1월 29일 : 12회차",
           value: "월수금 18:30 - 22:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
+          noSolo: false,
           closed: false
         },
         {
@@ -1276,6 +1368,7 @@
           subject: "미적분1",
           period: "1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
           value: "화목 13:30 - 17:00 미적분1 / 1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
+          noSolo: false,
           closed: false
         }
       ]
@@ -1299,7 +1392,7 @@
       slotsContainer.innerHTML = "";
       CONFIG.SLOTS.forEach((slot) => {
         const lbl = document.createElement("label");
-        lbl.className = "slot" + (slot.closed ? " closed" : "");
+        lbl.className = "slot" + (slot.closed ? " closed" : "") + (slot.noSolo && !slot.closed ? " is-nosolo" : "");
         if (slot.closed) {
           lbl.setAttribute("aria-disabled", "true");
         }
@@ -1309,10 +1402,13 @@
           .replace(" : ", "&nbsp;:&nbsp;");
 
         lbl.innerHTML = `
-          <input type="checkbox" name="slots" value="${slot.value}" ${slot.closed ? "disabled" : ""}>
+          <input type="checkbox" name="slots" value="${slot.value}" data-slot-id="${slot.id}" ${slot.closed ? "disabled" : ""}>
           <span class="in">
             <span class="slot-top">
-              <span class="slot-subj">${slot.subject}</span>
+              <span class="slot-tags">
+                <span class="slot-subj">${slot.subject}</span>
+                ${slot.noSolo && !slot.closed ? `<span class="slot-req">단독 불가</span>` : ""}
+              </span>
               ${
                 slot.closed
                   ? `<span class="stamp">마감</span>`
@@ -1332,7 +1428,7 @@
       });
 
       slotsContainer.addEventListener("change", () => {
-        document.getElementById("f-slots").classList.remove("invalid");
+        document.getElementById("f-slots").classList.remove("invalid", "solo-err");
       });
     }
 
@@ -1403,6 +1499,12 @@
       document.getElementById("f-intro").classList.remove("invalid");
     });
 
+    document.querySelectorAll('input[name="gender"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        document.getElementById("f-gender").classList.remove("invalid");
+      });
+    });
+
     document.querySelectorAll('input[name="consent"]').forEach((r) => {
       r.addEventListener("change", () => {
         if (r.value === "동의함" && r.checked) {
@@ -1423,6 +1525,9 @@
       const nameVal = document.getElementById("name").value.trim();
       if (!nameVal) markInvalid("f-name");
 
+      const genderEl = document.querySelector('input[name="gender"]:checked');
+      if (!genderEl) markInvalid("f-gender");
+
       const birthVal = birthEl.value.trim();
       if (!/^(19|20)\d{2}$/.test(birthVal)) markInvalid("f-birth");
 
@@ -1432,8 +1537,25 @@
       const regionVal = document.getElementById("region").value.trim();
       if (!regionVal) markInvalid("f-region");
 
-      const checkedSlots = Array.from(document.querySelectorAll('input[name="slots"]:checked')).map((c) => c.value);
-      if (checkedSlots.length === 0) markInvalid("f-slots");
+      const checkedSlotEls = Array.from(document.querySelectorAll('input[name="slots"]:checked'));
+      const checkedSlots = checkedSlotEls.map((c) => c.value);
+      const checkedSlotIds = checkedSlotEls.map((c) => c.dataset.slotId);
+      const slotsErrEl = document.getElementById("slotsErrMsg");
+      const soloBlockedSlot = checkedSlotIds.length === 1
+        ? CONFIG.SLOTS.find((s) => s.id === checkedSlotIds[0] && s.noSolo && !s.closed)
+        : null;
+
+      const slotsFieldEl = document.getElementById("f-slots");
+      slotsFieldEl.classList.remove("solo-err");
+
+      if (checkedSlots.length === 0) {
+        slotsErrEl.textContent = "가능한 근무시간을 최소 1개 이상 선택해 주세요.";
+        markInvalid("f-slots");
+      } else if (soloBlockedSlot) {
+        slotsErrEl.textContent = `${soloBlockedSlot.day} ${soloBlockedSlot.time}은 단독 지원이 불가합니다. 월수금 18:30 - 22:00 또는 화목 13:30 - 17:00을 함께 선택해 주세요.`;
+        slotsFieldEl.classList.add("solo-err");
+        markInvalid("f-slots");
+      }
 
       const introVal = introEl.value.trim();
       if (!introVal) markInvalid("f-intro");
@@ -1467,6 +1589,7 @@
       return {
         submittedAt: new Date().toISOString(),
         name: nameVal,
+        gender: genderEl.value,
         birthYear: birthVal,
         phone: phoneEl.value.trim(),
         region: regionVal,
@@ -1520,7 +1643,7 @@
         // 접수 완료 화면 전환
         doneSummary.innerHTML = "";
         const summaryRows = [
-          ["지원자", `${payload.name} (${payload.birthYear}년생)`],
+          ["지원자", `${payload.name} (${payload.gender} · ${payload.birthYear}년생)`],
           ["연락처", payload.phone],
           ["가능 시간", payload.availableSlots.join(" / ")]
         ];
