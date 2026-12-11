@@ -182,6 +182,69 @@
       }
     }
 
+    /* Role Switcher Tabs */
+    .role-tabs {
+      margin-top: 20px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .role-tab {
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--sub);
+      font: inherit;
+      padding: 11px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .role-tab:hover:not(.active) {
+      background: rgba(24, 24, 27, 0.045);
+      color: var(--ink);
+    }
+
+    .role-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.16);
+    }
+
+    .role-tab .rt-main {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .role-tab .rt-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.78;
+      line-height: 1.3;
+    }
+
+    .role-tab:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
     /* Separated Guideline Cards */
     .guide-grid {
       display: grid;
@@ -1088,54 +1151,24 @@
         </div>
       </div>
 
-      <span class="eyebrow-chip">신재훈수학 · 현장 클리닉 조교 채용</span>
+      <span class="eyebrow-chip" id="eyebrowChip">신재훈수학 · 현장 클리닉 조교 채용</span>
       <h1>두각학원 1월 겨울방학특강 조교지원</h1>
+
+      <!-- 직군 전환 탭 -->
+      <div class="role-tabs" role="tablist" aria-label="지원 분야 선택">
+        <button type="button" class="role-tab active" id="tab-clinic" role="tab" aria-selected="true" data-role="clinic">
+          <span class="rt-main">클리닉 조교</span>
+          <span class="rt-sub">현장 질의응답</span>
+        </button>
+        <button type="button" class="role-tab" id="tab-admin" role="tab" aria-selected="false" data-role="admin">
+          <span class="rt-main">행정 조교</span>
+          <span class="rt-sub">수업 운영 · 채점 · 행정</span>
+        </button>
+      </div>
     </header>
 
-    <!-- 분리형 모집 요강 카드 3종 -->
-    <section class="guide-grid" aria-label="모집 안내">
-      <article class="guide-card">
-        <div class="guide-head">
-          <span class="guide-bar" aria-hidden="true"></span>
-          <h2 class="guide-title">지원 자격</h2>
-        </div>
-        <ul class="bul">
-          <li><span class="tag-req">필수 사항</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리 있게 설명 가능하신&nbsp;분</li>
-          <li><span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신 분 (월수금 13:30 - 17:00 단독 지원&nbsp;불가)</li>
-          <li><span class="tag-pref">우대 사항</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분</li>
-          <li><span class="tag-pref">우대 사항</span> 용모 단정하신&nbsp;분</li>
-        </ul>
-      </article>
-
-      <article class="guide-card">
-        <div class="guide-head">
-          <span class="guide-bar" aria-hidden="true"></span>
-          <h2 class="guide-title">채용 과정</h2>
-        </div>
-        <ul class="bul">
-          <li>서류 제출 후 면접 일정 조율 연락을 드립니다.</li>
-          <li>면접은 필수이며, 약 30분 내외로 소요됩니다.</li>
-          <li>면접은 지원 과목에 대한 즉문즉답 형식으로 진행됩니다. (고쟁이 Step2 난이도)</li>
-          <li>면접 진행 시 10,000원의 면접비가 지급됩니다.</li>
-          <li>면접 일자 및 장소 : 12월 13일 ~ 12월 24일 중 조율, 한티역 인근 두각학원</li>
-        </ul>
-      </article>
-
-      <article class="guide-card">
-        <div class="guide-head">
-          <span class="guide-bar" aria-hidden="true"></span>
-          <h2 class="guide-title">근무 여건</h2>
-        </div>
-        <ul class="bul">
-          <li>시급은 15,000원입니다.</li>
-          <li>조교 1명당 9명 내외의 학생이 배정됩니다. 학생들의 숙제, 교재, 퀴즈 관련 질의응답을 담당하게&nbsp;됩니다.</li>
-          <li>숙제, 퀴즈의 정답과 해설은 미리 제공됩니다.</li>
-          <li>[대수] 과목의 경우 제 풀이법을 미리 학습 후 출근해 주셔야 합니다.<br>(수능 1등급 실력 기준 30분~1시간&nbsp;소요)</li>
-          <li>근무 시간 동안 휴대폰 사용이 제한됩니다.</li>
-          <li>당일 2개 클리닉 연속 근무 시 중식 또는 석식이 지원됩니다. (두각학원 내 식당)</li>
-        </ul>
-      </article>
-    </section>
+    <!-- 분리형 모집 요강 카드 3종 (직군별 동적 렌더링) -->
+    <section class="guide-grid" id="guideGrid" aria-label="모집 안내"></section>
 
     <!-- 지원서 입력 폼 -->
     <form id="applyForm" novalidate>
@@ -1203,6 +1236,24 @@
             <p class="err-msg">거주 지역(시·구)을 입력해 주세요.</p>
           </div>
 
+          <div class="field is-hidden" id="f-laptop">
+            <div class="label-row">
+              <span class="lbl" id="lbl-laptop">개인 노트북 소지 여부 (Mac 제외)</span>
+              <span class="req">필수</span>
+            </div>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-laptop">
+              <label class="seg-opt">
+                <input type="radio" name="hasLaptop" value="소지함 (Windows)">
+                <span class="seg-btn">소지함 (Windows)</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="hasLaptop" value="미소지 / Mac만 소지">
+                <span class="seg-btn">미소지 / Mac만 소지</span>
+              </label>
+            </div>
+            <p class="err-msg">개인 노트북(Mac 제외) 소지 여부를 선택해 주세요.</p>
+          </div>
+
           <div class="g2">
             <div class="field">
               <div class="label-row">
@@ -1232,7 +1283,7 @@
       <section class="sec" aria-labelledby="sec-slots">
         <div class="sec-head">
           <h2 id="sec-slots">가능한 근무시간</h2>
-          <span class="side">월수금 13:30 - 17:00 단독 지원 불가 · 다른 시간과 함께 선택</span>
+          <span class="side" id="slotsSideNote">월수금 13:30 - 17:00 단독 지원 불가 · 다른 시간과 함께 선택</span>
         </div>
         <div class="card">
           <div class="field" id="f-slots">
@@ -1283,9 +1334,9 @@
             <div class="note">
               <dl>
                 <dt>수집 목적</dt>
-                <dd>두각학원 1월 겨울방학특강 조교 채용 전형 진행과 지원자 연락</dd>
+                <dd id="consentPurpose">두각학원 1월 겨울방학특강 클리닉 조교 채용 전형 진행과 지원자 연락</dd>
                 <dt>수집 항목</dt>
-                <dd>이름, 성별, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개</dd>
+                <dd id="consentItems">이름, 성별, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개</dd>
                 <dt>보유 기간</dt>
                 <dd>채용 전형이 끝난 날부터 3개월 보관한 뒤 파기</dd>
                 <dt>거부 권리</dt>
@@ -1340,42 +1391,168 @@
      */
     const CONFIG = {
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyv8YYQjo3BnULMyAxWmoUEpQep0qtHgeRByLA8p3fh6csz81dIhjaDpXF85xKfX6F1VA/exec",
-      SLOTS: [
-        {
-          id: "slot-1",
-          day: "월수금",
-          time: "13:30 - 17:00",
-          subject: "대수",
-          period: "1월 4일 ~ 1월 29일 : 12회차",
-          value: "월수금 13:30 - 17:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
-          noSolo: true,
-          closed: false
+      ROLES: {
+        clinic: {
+          key: "clinic",
+          tabLabel: "클리닉 조교",
+          eyebrow: "신재훈수학 · 현장 클리닉 조교 채용",
+          requireLaptop: false,
+          slotsSideNote: "월수금 13:30 - 17:00 단독 지원 불가 · 다른 시간과 함께 선택",
+          soloErrText: "월수금 13:30 - 17:00은 단독 지원이 불가합니다. 월수금 18:30 - 22:00 또는 화목 13:30 - 17:00을 함께 선택해 주세요.",
+          introPlaceholder: "지원 동기 및 강점(관련 경력·최근 수능 성적 등)을 3~5줄로 적어 주세요.",
+          consentPurpose: "두각학원 1월 겨울방학특강 클리닉 조교 채용 전형 진행과 지원자 연락",
+          consentItems: "이름, 성별, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개",
+          submitText: "클리닉 조교 지원서 제출",
+          guides: [
+            {
+              title: "지원 자격",
+              items: [
+                '<span class="tag-req">필수 사항</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리 있게 설명 가능하신&nbsp;분',
+                '<span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신 분 (월수금 13:30 - 17:00 단독 지원&nbsp;불가)',
+                '<span class="tag-pref">우대 사항</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분',
+                '<span class="tag-pref">우대 사항</span> 용모 단정하신&nbsp;분'
+              ]
+            },
+            {
+              title: "채용 과정",
+              items: [
+                "서류 제출 후 면접 일정 조율 연락을 드립니다.",
+                "면접은 필수이며, 약 30분 내외로 소요됩니다.",
+                "면접은 지원 과목에 대한 즉문즉답 형식으로 진행됩니다. (고쟁이 Step2 난이도)",
+                "면접 진행 시 10,000원의 면접비가 지급됩니다.",
+                "면접 일자 및 장소 : 12월 13일 ~ 12월 24일 중 조율, 한티역 인근 두각학원"
+              ]
+            },
+            {
+              title: "근무 여건",
+              items: [
+                "시급은 15,000원입니다.",
+                "조교 1명당 9명 내외의 학생이 배정됩니다. 학생들의 숙제, 교재, 퀴즈 관련 질의응답을 담당하게&nbsp;됩니다.",
+                "숙제, 퀴즈의 정답과 해설은 미리 제공됩니다.",
+                "[대수] 과목의 경우 제 풀이법을 미리 학습 후 출근해 주셔야 합니다.<br>(수능 1등급 실력 기준 30분~1시간&nbsp;소요)",
+                "근무 시간 동안 휴대폰 사용이 제한됩니다.",
+                "당일 2개 클리닉 연속 근무 시 중식 또는 석식이 지원됩니다. (두각학원 내 식당)"
+              ]
+            }
+          ],
+          slots: [
+            {
+              id: "slot-1",
+              day: "월수금",
+              time: "13:30 - 17:00",
+              subject: "대수",
+              period: "1월 4일 ~ 1월 29일 : 12회차",
+              value: "월수금 13:30 - 17:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
+              noSolo: true,
+              closed: false
+            },
+            {
+              id: "slot-2",
+              day: "월수금",
+              time: "18:30 - 22:00",
+              subject: "대수",
+              period: "1월 4일 ~ 1월 29일 : 12회차",
+              value: "월수금 18:30 - 22:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
+              noSolo: false,
+              closed: false
+            },
+            {
+              id: "slot-3",
+              day: "화목",
+              time: "13:30 - 17:00",
+              subject: "미적분1",
+              period: "1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
+              value: "화목 13:30 - 17:00 미적분1 / 1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
+              noSolo: false,
+              closed: false
+            }
+          ]
         },
-        {
-          id: "slot-2",
-          day: "월수금",
-          time: "18:30 - 22:00",
-          subject: "대수",
-          period: "1월 4일 ~ 1월 29일 : 12회차",
-          value: "월수금 18:30 - 22:00 대수 / 1월 4일 ~ 1월 29일 : 12회차",
-          noSolo: false,
-          closed: false
-        },
-        {
-          id: "slot-3",
-          day: "화목",
-          time: "13:30 - 17:00",
-          subject: "미적분1",
-          period: "1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
-          value: "화목 13:30 - 17:00 미적분1 / 1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
-          noSolo: false,
-          closed: false
+        admin: {
+          key: "admin",
+          tabLabel: "행정 조교",
+          eyebrow: "신재훈수학 · 현장 행정 조교 채용",
+          requireLaptop: true,
+          slotsSideNote: "월수금 08:40 - 12:40 단독 지원 불가 · 다른 시간과 함께 선택",
+          soloErrText: "월수금 08:40 - 12:40은 단독 지원이 불가합니다. 월수금 13:10 - 17:10 또는 화목 08:10 - 12:40을 함께 선택해 주세요.",
+          introPlaceholder: "지원 동기 및 강점(학원 행정·채점·수업 지원 경력, 문서 작업 능력 등)을 3~5줄로 적어 주세요.",
+          consentPurpose: "두각학원 1월 겨울방학특강 행정 조교 채용 전형 진행과 지원자 연락",
+          consentItems: "이름, 성별, 출생 연도, 연락처, 거주 지역, 개인 노트북(Mac 제외) 소지 여부, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개",
+          submitText: "행정 조교 지원서 제출",
+          guides: [
+            {
+              title: "지원 자격",
+              items: [
+                '<span class="tag-req">필수 사항</span> 책임감 있고 꼼꼼하게 수업 운영 및 행정 업무를 수행 가능하신&nbsp;분',
+                '<span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신 분 (월수금 08:40 - 12:40 단독 지원&nbsp;불가)',
+                '<span class="tag-pref">우대 사항</span> 개인 노트북 소지하신 분 (Mac&nbsp;제외)',
+                '<span class="tag-pref">우대 사항</span> 수학학원 행정·채점 조교 경력이 있으신&nbsp;분',
+                '<span class="tag-pref">우대 사항</span> 한글(HWP)·엑셀 등 기본 문서 작업이 능숙하시고, 용모 단정하신&nbsp;분'
+              ]
+            },
+            {
+              title: "채용 과정",
+              items: [
+                "서류 제출 후 면접 일정 조율 연락을 드립니다.",
+                "면접은 필수이며, 약 20분 내외의 간단한 인터뷰로 진행됩니다.",
+                "면접 일자 및 장소 : 12월 13일 ~ 12월 24일 중 조율, 한티역 인근 두각학원"
+              ]
+            },
+            {
+              title: "근무 여건",
+              items: [
+                "시급은 12,000원입니다.",
+                "주요 업무 : 출결 관리, 숙제·퀴즈 채점 및 성적 입력, 교재 배부·프린트 정리, 수업 운영 보조를 담당하게&nbsp;됩니다.",
+                "근무 시간 동안 휴대폰 사용이 제한됩니다.",
+                "당일 2개 타임 연속 근무 시 중식이 지원됩니다. (두각학원 내 식당)"
+              ]
+            }
+          ],
+          slots: [
+            {
+              id: "admin-1",
+              day: "월수금",
+              time: "08:40 - 12:40",
+              subject: "행정",
+              period: "1월 4일 ~ 1월 29일 : 12회차",
+              value: "월수금 08:40 - 12:40 행정 / 1월 4일 ~ 1월 29일 : 12회차",
+              noSolo: true,
+              closed: false
+            },
+            {
+              id: "admin-2",
+              day: "월수금",
+              time: "13:10 - 17:10",
+              subject: "행정",
+              period: "1월 4일 ~ 1월 29일 : 12회차",
+              value: "월수금 13:10 - 17:10 행정 / 1월 4일 ~ 1월 29일 : 12회차",
+              noSolo: false,
+              closed: false
+            },
+            {
+              id: "admin-3",
+              day: "화목",
+              time: "08:10 - 12:40",
+              subject: "행정",
+              period: "1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
+              value: "화목 08:10 - 12:40 행정 / 1월 1일 (금), 1월 5일 ~ 1월 28일 : 9회차",
+              noSolo: false,
+              closed: false
+            }
+          ]
         }
-      ]
+      }
     };
 
     const form = document.getElementById("applyForm");
+    const eyebrowChip = document.getElementById("eyebrowChip");
+    const guideGrid = document.getElementById("guideGrid");
+    const roleTabBtns = Array.from(document.querySelectorAll(".role-tab"));
+    const laptopField = document.getElementById("f-laptop");
+    const slotsSideNote = document.getElementById("slotsSideNote");
     const slotsContainer = document.getElementById("slotsContainer");
+    const consentPurposeEl = document.getElementById("consentPurpose");
+    const consentItemsEl = document.getElementById("consentItems");
     const careerList = document.getElementById("careerList");
     const addCareerBtn = document.getElementById("addCareerBtn");
     const introEl = document.getElementById("intro");
@@ -1387,10 +1564,36 @@
     const doneCard = document.getElementById("doneCard");
     const doneSummary = document.getElementById("doneSummary");
 
-    // 1. 가능한 근무시간 렌더링
-    function renderSlots() {
+    let activeRole = "clinic";
+
+    function getInitialRole() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("role") || "").trim().toLowerCase();
+      return q === "admin" ? "admin" : "clinic";
+    }
+
+    // 1. 모집 요강 + 근무시간 렌더링 (직군 전환)
+    function renderGuides(roleCfg) {
+      guideGrid.innerHTML = "";
+      roleCfg.guides.forEach((g) => {
+        const card = document.createElement("article");
+        card.className = "guide-card";
+        card.innerHTML = `
+          <div class="guide-head">
+            <span class="guide-bar" aria-hidden="true"></span>
+            <h2 class="guide-title">${g.title}</h2>
+          </div>
+          <ul class="bul">
+            ${g.items.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        `;
+        guideGrid.appendChild(card);
+      });
+    }
+
+    function renderSlots(roleCfg) {
       slotsContainer.innerHTML = "";
-      CONFIG.SLOTS.forEach((slot) => {
+      roleCfg.slots.forEach((slot) => {
         const lbl = document.createElement("label");
         lbl.className = "slot" + (slot.closed ? " closed" : "") + (slot.noSolo && !slot.closed ? " is-nosolo" : "");
         if (slot.closed) {
@@ -1407,7 +1610,7 @@
             <span class="slot-top">
               <span class="slot-tags">
                 <span class="slot-subj">${slot.subject}</span>
-                ${slot.noSolo && !slot.closed ? `<span class="slot-req">단독 지원 불가</span>` : ""}
+                ${slot.noSolo && !slot.closed ? `<span class="slot-req">단독 불가</span>` : ""}
               </span>
               ${
                 slot.closed
@@ -1426,11 +1629,63 @@
         `;
         slotsContainer.appendChild(lbl);
       });
-
-      slotsContainer.addEventListener("change", () => {
-        document.getElementById("f-slots").classList.remove("invalid", "solo-err");
-      });
     }
+
+    function applyRole(roleKey, syncUrl = true) {
+      const roleCfg = CONFIG.ROLES[roleKey] || CONFIG.ROLES.clinic;
+      activeRole = roleCfg.key;
+
+      roleTabBtns.forEach((btn) => {
+        const isOn = btn.dataset.role === activeRole;
+        btn.classList.toggle("active", isOn);
+        btn.setAttribute("aria-selected", isOn ? "true" : "false");
+      });
+
+      eyebrowChip.textContent = roleCfg.eyebrow;
+      renderGuides(roleCfg);
+      renderSlots(roleCfg);
+
+      laptopField.classList.toggle("is-hidden", !roleCfg.requireLaptop);
+      laptopField.classList.remove("invalid");
+
+      slotsSideNote.textContent = roleCfg.slotsSideNote;
+      document.getElementById("f-slots").classList.remove("invalid", "solo-err");
+      introEl.placeholder = roleCfg.introPlaceholder;
+      consentPurposeEl.textContent = roleCfg.consentPurpose;
+      consentItemsEl.textContent = roleCfg.consentItems;
+
+      // 제출 완료 화면에서 다른 탭으로 전환 시 지원서 다시 표시
+      if (doneCard.classList.contains("show")) {
+        doneCard.classList.remove("show");
+        form.style.display = "";
+        submitBtn.disabled = false;
+      }
+      submitBtn.textContent = roleCfg.submitText;
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+
+      if (syncUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (activeRole === "clinic") {
+          url.searchParams.delete("role");
+        } else {
+          url.searchParams.set("role", activeRole);
+        }
+        window.history.replaceState(null, "", url.toString());
+      }
+    }
+
+    roleTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.role !== activeRole || doneCard.classList.contains("show")) {
+          applyRole(btn.dataset.role, true);
+        }
+      });
+    });
+
+    slotsContainer.addEventListener("change", () => {
+      document.getElementById("f-slots").classList.remove("invalid", "solo-err");
+    });
 
     // 2. 경력 행 추가/삭제 관리
     function updateCareerNumbers() {
@@ -1505,6 +1760,12 @@
       });
     });
 
+    document.querySelectorAll('input[name="hasLaptop"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        document.getElementById("f-laptop").classList.remove("invalid");
+      });
+    });
+
     document.querySelectorAll('input[name="consent"]').forEach((r) => {
       r.addEventListener("change", () => {
         if (r.value === "동의함" && r.checked) {
@@ -1515,6 +1776,7 @@
 
     // 4. 유효성 검사
     function validateForm() {
+      const roleCfg = CONFIG.ROLES[activeRole];
       let firstInvalid = null;
       const markInvalid = (fieldId) => {
         const el = document.getElementById(fieldId);
@@ -1537,12 +1799,22 @@
       const regionVal = document.getElementById("region").value.trim();
       if (!regionVal) markInvalid("f-region");
 
+      let laptopVal = "";
+      if (roleCfg.requireLaptop) {
+        const laptopEl = document.querySelector('input[name="hasLaptop"]:checked');
+        if (!laptopEl) {
+          markInvalid("f-laptop");
+        } else {
+          laptopVal = laptopEl.value;
+        }
+      }
+
       const checkedSlotEls = Array.from(document.querySelectorAll('input[name="slots"]:checked'));
       const checkedSlots = checkedSlotEls.map((c) => c.value);
       const checkedSlotIds = checkedSlotEls.map((c) => c.dataset.slotId);
       const slotsErrEl = document.getElementById("slotsErrMsg");
       const soloBlockedSlot = checkedSlotIds.length === 1
-        ? CONFIG.SLOTS.find((s) => s.id === checkedSlotIds[0] && s.noSolo && !s.closed)
+        ? roleCfg.slots.find((s) => s.id === checkedSlotIds[0] && s.noSolo && !s.closed)
         : null;
 
       const slotsFieldEl = document.getElementById("f-slots");
@@ -1552,7 +1824,7 @@
         slotsErrEl.textContent = "가능한 근무시간을 최소 1개 이상 선택해 주세요.";
         markInvalid("f-slots");
       } else if (soloBlockedSlot) {
-        slotsErrEl.textContent = `${soloBlockedSlot.day} ${soloBlockedSlot.time}은 단독 지원이 불가합니다. 월수금 18:30 - 22:00 또는 화목 13:30 - 17:00을 함께 선택해 주세요.`;
+        slotsErrEl.textContent = roleCfg.soloErrText;
         slotsFieldEl.classList.add("solo-err");
         markInvalid("f-slots");
       }
@@ -1588,11 +1860,14 @@
 
       return {
         submittedAt: new Date().toISOString(),
+        role: roleCfg.key,
+        roleLabel: roleCfg.tabLabel,
         name: nameVal,
         gender: genderEl.value,
         birthYear: birthVal,
         phone: phoneEl.value.trim(),
         region: regionVal,
+        hasLaptop: laptopVal,
         university: document.getElementById("univ").value.trim(),
         department: document.getElementById("dept").value.trim(),
         grade: document.getElementById("grade").value.trim(),
@@ -1643,8 +1918,10 @@
         // 접수 완료 화면 전환
         doneSummary.innerHTML = "";
         const summaryRows = [
+          ["지원 분야", payload.roleLabel],
           ["지원자", `${payload.name} (${payload.gender} · ${payload.birthYear}년생)`],
           ["연락처", payload.phone],
+          ...(payload.hasLaptop ? [["개인 노트북", payload.hasLaptop]] : []),
           ["가능 시간", payload.availableSlots.join(" / ")]
         ];
         summaryRows.forEach(([k, v]) => {
@@ -1662,7 +1939,7 @@
         doneCard.scrollIntoView({ behavior: "smooth", block: "center" });
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "지원서 제출";
+        submitBtn.textContent = CONFIG.ROLES[activeRole].submitText;
         statusMsg.textContent = "제출 중 오류가 발생했습니다. 잠시 후 다시 시도하거나 상단 연락처로 문의해 주세요.";
         statusMsg.className = "status err";
         console.error(err);
@@ -1670,7 +1947,7 @@
     });
 
     // 초기 실행
-    renderSlots();
+    applyRole(getInitialRole(), false);
     addCareerRow();
   </script>
 </body>
