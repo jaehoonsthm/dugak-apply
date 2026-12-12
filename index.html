@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>두각학원 1월 겨울방학특강 조교 지원서 · 신재훈수학</title>
+  <title>두각학원 1월 겨울방학특강 조교지원 · 신재훈수학</title>
   <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 현장 클리닉 조교 지원서">
-  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교 지원서">
+  <meta property="og:title" content="두각학원 1월 겨울방학특강 조교지원">
   <meta property="og:description" content="신재훈수학 · 두각학원 1월 겨울방학특강 조교 모집 지원서">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1236,7 +1236,7 @@
             <p class="err-msg">거주 지역(시·구)을 입력해 주세요.</p>
           </div>
 
-          <div class="field is-hidden" id="f-laptop">
+          <div class="field" id="f-laptop">
             <div class="label-row">
               <span class="lbl" id="lbl-laptop">개인 노트북 소지 여부 (Mac 제외)</span>
               <span class="req">필수</span>
@@ -1396,12 +1396,12 @@
           key: "clinic",
           tabLabel: "클리닉 조교",
           eyebrow: "신재훈수학 · 현장 클리닉 조교 채용",
-          requireLaptop: false,
+          requireLaptop: true,
           slotsSideNote: "월수금 13:30 - 17:00 단독 지원 불가 · 다른 시간과 함께 선택",
           soloErrText: "월수금 13:30 - 17:00은 단독 지원이 불가합니다. 월수금 18:30 - 22:00 또는 화목 13:30 - 17:00을 함께 선택해 주세요.",
           introPlaceholder: "지원 동기 및 강점(관련 경력·최근 수능 성적 등)을 3~5줄로 적어 주세요.",
           consentPurpose: "두각학원 1월 겨울방학특강 클리닉 조교 채용 전형 진행과 지원자 연락",
-          consentItems: "이름, 성별, 출생 연도, 연락처, 거주 지역, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개",
+          consentItems: "이름, 성별, 출생 연도, 연락처, 거주 지역, 개인 노트북(Mac 제외) 소지 여부, 대학교 · 학과 · 학년(학번), 가능한 근무시간, 경력, 자기소개",
           submitText: "클리닉 조교 지원서 제출",
           guides: [
             {
@@ -1409,6 +1409,7 @@
               items: [
                 '<span class="tag-req">필수 사항</span> 대수, 미적분1 과목에 대해 수능 13번 또는 20번 난도까지 조리 있게 설명 가능하신&nbsp;분',
                 '<span class="tag-req">필수 사항</span> 아래 스케줄에서 결근 없이 근무 가능하신 분 (월수금 13:30 - 17:00 단독 지원&nbsp;불가)',
+                '<span class="tag-pref">우대 사항</span> 개인 노트북 소지하신 분 (Mac&nbsp;제외)',
                 '<span class="tag-pref">우대 사항</span> 관련 업무 경력이 있으신 분, 최근 수능 성적 우수하신&nbsp;분',
                 '<span class="tag-pref">우대 사항</span> 용모 단정하신&nbsp;분'
               ]
@@ -1610,7 +1611,7 @@
             <span class="slot-top">
               <span class="slot-tags">
                 <span class="slot-subj">${slot.subject}</span>
-                ${slot.noSolo && !slot.closed ? `<span class="slot-req">단독 지원 불가</span>` : ""}
+                ${slot.noSolo && !slot.closed ? `<span class="slot-req">단독 불가</span>` : ""}
               </span>
               ${
                 slot.closed
