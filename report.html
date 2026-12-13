@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>클리닉 2분 리포트 · 두각학원 신재훈수학</title>
+  <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 클리닉 종료 후 2분 리포트 작성 폼">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #F4F4F1;
+      --card: #FFFFFF;
+      --surface: #F8F8F6;
+      --ink: #18181B;
+      --ink-hover: #27272A;
+      --ink-soft: #3F3F46;
+      --sub: #63636B;
+      --muted: #9A9AA2;
+      --line: #E5E5E0;
+      --edge: #D4D4CE;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-line: #FDE68A;
+      --ok: #15803D;
+      --ok-bg: #F0FDF4;
+      --shadow: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 80px;
+    }
+
+    @media (min-width: 640px) {
+      .wrap {
+        padding: 36px 20px 96px;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 22px 26px 24px;
+      }
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--edge);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .nav-link:hover {
+      background: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 27px;
+      }
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    /* Sections */
+    form {
+      counter-reset: sec;
+    }
+
+    .sec {
+      margin-bottom: 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .sec-head h2 {
+      counter-increment: sec;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head h2::before {
+      content: "0" counter(sec);
+      height: 23px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-head .side {
+      font-size: 12.5px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px 22px;
+      }
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .g2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .g3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label,
+    .lbl {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .req {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #EFEFEB;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select {
+      height: 46px;
+      padding: 0 13px;
+    }
+
+    textarea {
+      min-height: 86px;
+      padding: 11px 13px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    .invalid input,
+    .invalid select,
+    .invalid textarea,
+    .invalid .seg-btn {
+      border-color: var(--err) !important;
+      background: #FFFFFF;
+    }
+
+    .err-msg {
+      display: none;
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--err);
+    }
+
+    .invalid .err-msg {
+      display: block;
+    }
+
+    /* Segmented radio / choice buttons */
+    .seg-opt {
+      position: relative;
+      cursor: pointer;
+      display: block;
+    }
+
+    .seg-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      min-height: 46px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--edge);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 13.8px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .seg-btn small {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+
+    .seg-opt:hover .seg-btn {
+      border-color: var(--ink-soft);
+      background: #FFFFFF;
+    }
+
+    .seg-opt input:checked + .seg-btn {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Urgency radio colors */
+    .urg-opt input[value="강사 확인 필요"]:checked + .seg-btn {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .urg-opt input[value="학부모 연락 권장"]:checked + .seg-btn {
+      background: var(--err);
+      border-color: var(--err);
+    }
+
+    /* Tag chips (multi-select) */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-opt {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .chip-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--edge);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.13s ease;
+      user-select: none;
+    }
+
+    .chip-opt input:checked + .chip-pill {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* No-issue toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Student cards */
+    .student-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .student-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 15px 16px;
+      background: var(--surface);
+      display: grid;
+      gap: 12px;
+    }
+
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sc-no {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .del-btn {
+      border: 1px solid var(--edge);
+      background: #FFFFFF;
+      color: var(--sub);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn:hover {
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .add-btn {
+      width: 100%;
+      height: 44px;
+      border: 1.5px dashed var(--edge);
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Submit */
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--ink-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .status {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .status.err {
+      color: var(--err);
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    /* Done Card */
+    .done-card {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .done-card.show {
+      display: block;
+    }
+
+    .done-top {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .done-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .done-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .done-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .copy-preview {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin: 0 0 14px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .done-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .done-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-outline {
+      min-height: 48px;
+      border: 1.5px solid var(--edge);
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="assets/logo.png" alt="신재훈수학 SHINJAEHOONMATH">
+        </div>
+        <a class="nav-link" href="manual.html?role=clinic">← 조교 매뉴얼 보기</a>
+      </div>
+      <span class="eyebrow-chip">두각학원 신재훈T · 클리닉 종료 직후 보고</span>
+      <h1>클리닉 2분 리포트</h1>
+      <p>담당 학생 중 특이사항(1~3명)과 오늘 질문이 가장 몰린 문항만 빠르게 남겨주세요.</p>
+    </header>
+
+    <form id="reportForm" novalidate>
+      <!-- 01. 기본 정보 -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>기본 정보</h2>
+          <span class="side">조교명·타임은 다음 방문 시 자동 기억됩니다</span>
+        </div>
+        <div class="card stack">
+          <div class="g2">
+            <div class="field" id="f-date">
+              <div class="label-row">
+                <label for="workDate">근무 날짜</label>
+                <span class="req">필수</span>
+              </div>
+              <input type="date" id="workDate" name="workDate">
+              <p class="err-msg">근무 날짜를 선택해 주세요.</p>
+            </div>
+
+            <div class="field" id="f-ta">
+              <div class="label-row">
+                <label for="taName">조교 이름</label>
+                <span class="req">필수</span>
+              </div>
+              <input type="text" id="taName" name="taName" maxlength="20" placeholder="본인 이름">
+              <p class="err-msg">조교 이름을 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field" id="f-slot">
+            <div class="label-row">
+              <span class="lbl">배정 타임</span>
+              <span class="req">필수</span>
+            </div>
+            <div class="g3" role="radiogroup" aria-label="배정 타임 선택">
+              <label class="seg-opt">
+                <input type="radio" name="timeSlot" value="월수금 13:30-17:00 대수">
+                <span class="seg-btn">월수금 13:30<small>대수</small></span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="timeSlot" value="월수금 18:30-22:00 대수">
+                <span class="seg-btn">월수금 18:30<small>대수</small></span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="timeSlot" value="화목 13:30-17:00 미적분1">
+                <span class="seg-btn">화목 13:30<small>미적분1</small></span>
+              </label>
+            </div>
+            <p class="err-msg">배정 타임을 선택해 주세요.</p>
+          </div>
+
+          <div class="g2">
+            <div class="field" id="f-round">
+              <div class="label-row">
+                <label for="round">회차</label>
+                <span class="req">필수</span>
+              </div>
+              <select id="round" name="round">
+                <option value="">회차 선택</option>
+                <option value="1회차">1회차</option>
+                <option value="2회차">2회차</option>
+                <option value="3회차">3회차</option>
+                <option value="4회차">4회차</option>
+                <option value="5회차">5회차</option>
+                <option value="6회차">6회차</option>
+                <option value="7회차">7회차</option>
+                <option value="8회차">8회차</option>
+                <option value="9회차">9회차</option>
+                <option value="10회차">10회차</option>
+                <option value="11회차">11회차</option>
+                <option value="12회차">12회차</option>
+              </select>
+              <p class="err-msg">회차를 선택해 주세요.</p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="headcount">담당 출석 인원 (명)</label>
+              </div>
+              <input type="number" id="headcount" name="headcount" min="1" max="30" inputmode="numeric" placeholder="예: 9">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="attendanceNote">결석 · 지각 · 조퇴 학생 (해당 시)</label>
+            </div>
+            <input type="text" id="attendanceNote" name="attendanceNote" maxlength="120" placeholder="예: 김OO 15분 지각, 박OO 결석 (없으면 비워두세요)">
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. 오늘 클리닉 핵심 -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>오늘의 클리닉 핵심</h2>
+          <span class="side">다음 수업 피드백에 직접 반영됩니다</span>
+        </div>
+        <div class="card stack">
+          <div class="field" id="f-mood">
+            <div class="label-row">
+              <span class="lbl">전반적 숙제 완성도 · 분위기</span>
+              <span class="req">필수</span>
+            </div>
+            <div class="g3" role="radiogroup" aria-label="전반적 숙제 완성도">
+              <label class="seg-opt">
+                <input type="radio" name="overallMood" value="전반적 양호">
+                <span class="seg-btn">전반적 양호</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="overallMood" value="보통">
+                <span class="seg-btn">보통</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="overallMood" value="숙제 미흡·어려움 다수">
+                <span class="seg-btn">숙제 미흡·어려움 다수</span>
+              </label>
+            </div>
+            <p class="err-msg">전반적 숙제 완성도·분위기를 선택해 주세요.</p>
+          </div>
+
+          <div class="field" id="f-topq">
+            <div class="label-row">
+              <label for="topQuestions">공통 질문 다발 문항 · 많이 막힌 개념</label>
+              <span class="req">필수</span>
+            </div>
+            <textarea id="topQuestions" name="topQuestions" maxlength="500" placeholder="예: 워크북 42번·47번 질문 집중 / 하지두점 점근선 거리 비 적용에서 많이 막힘"></textarea>
+            <p class="err-msg">오늘 질문이 몰린 문항이나 개념을 간단히 적어 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 특이사항 학생 기록 -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>특이사항 학생 기록</h2>
+          <span class="side">주의·칭찬이 필요한 학생만 기록</span>
+        </div>
+        <div class="card stack">
+          <label class="toggle-row">
+            <input type="checkbox" id="noSpecialStudents">
+            <span>오늘 특이사항 학생 없음 (담당 학생 전원 무난하게 진행)</span>
+          </label>
+
+          <div id="studentsWrap" class="stack">
+            <div class="student-list" id="studentList"></div>
+            <button type="button" class="add-btn" id="addStudentBtn">+ 특이사항 학생 추가</button>
+          </div>
+          <p class="err-msg" id="studentsErrMsg">특이사항 학생의 이름을 입력하거나 '특이사항 학생 없음'을 체크해 주세요.</p>
+        </div>
+      </section>
+
+      <!-- 04. 운영 전달사항 + 제출 -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2>운영 전달사항</h2>
+          <span class="side">선택 입력</span>
+        </div>
+        <div class="card stack">
+          <div class="field">
+            <div class="label-row">
+              <label for="opsNote">교재 · 프린트 · 자리 · 기타 건의사항</label>
+            </div>
+            <textarea id="opsNote" name="opsNote" maxlength="400" placeholder="예: 3회차 해설지 2부 부족 / 다음 타임 좌석 조정 필요 (없으면 비워두세요)"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn" id="submitBtn">클리닉 2분 리포트 제출</button>
+            <p id="statusMsg" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <!-- 제출 완료 및 카톡 요약 복사 화면 -->
+    <section id="doneCard" class="done-card" aria-live="polite">
+      <div class="done-top">
+        <div class="done-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 id="doneTitle">클리닉 리포트가 정리되었습니다</h2>
+        <p class="done-sub" id="doneSub">수고하셨습니다! 아래 요약을 복사해 카톡으로 바로 공유하실 수 있습니다.</p>
+      </div>
+
+      <pre class="copy-preview" id="copyPreview"></pre>
+
+      <div class="done-actions">
+        <button type="button" class="btn" id="copySummaryBtn" style="min-height: 48px; font-size: 14.5px;">카톡 보고용 요약 복사</button>
+        <button type="button" class="btn-outline" id="newReportBtn">새 리포트 작성</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * ====================================================================
+     * [클리닉 리포트 구글 시트 연동 설정]
+     * google-apps-script/ReportCode.gs 배포 후 발급받은 웹 앱 URL(/exec)을
+     * 아래 REPORT_SCRIPT_URL 에 입력하면 구글 시트에 자동 누적됩니다.
+     * 비워둔 상태에서도 '카톡 보고용 요약 자동 생성 및 복사' 모드로 즉시 사용 가능합니다.
+     * ====================================================================
+     */
+    const CONFIG = {
+      REPORT_SCRIPT_URL: ""
+    };
+
+    const STATUS_TAGS = [
+      "숙제 미흡",
+      "풀이법 미적용",
+      "개념 흔들림",
+      "계산 실수 잦음",
+      "집중도 저하",
+      "질문 소극적",
+      "추가 클리닉 권장",
+      "태도·이해도 우수"
+    ];
+
+    const PREF_KEY = "dugak_clinic_report_prefs_v1";
+
+    const form = document.getElementById("reportForm");
+    const workDateEl = document.getElementById("workDate");
+    const taNameEl = document.getElementById("taName");
+    const roundEl = document.getElementById("round");
+    const headcountEl = document.getElementById("headcount");
+    const attendanceNoteEl = document.getElementById("attendanceNote");
+    const topQuestionsEl = document.getElementById("topQuestions");
+    const noSpecialEl = document.getElementById("noSpecialStudents");
+    const studentsWrap = document.getElementById("studentsWrap");
+    const studentList = document.getElementById("studentList");
+    const addStudentBtn = document.getElementById("addStudentBtn");
+    const studentsErrMsg = document.getElementById("studentsErrMsg");
+    const opsNoteEl = document.getElementById("opsNote");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const doneCard = document.getElementById("doneCard");
+    const doneTitle = document.getElementById("doneTitle");
+    const doneSub = document.getElementById("doneSub");
+    const copyPreview = document.getElementById("copyPreview");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const newReportBtn = document.getElementById("newReportBtn");
+
+    let studentCardSeq = 0;
+
+    // KST 오늘 날짜 기본값
+    function getTodayKst() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    // 이전 조교명/타임 자동 불러오기
+    function loadPrefs() {
+      workDateEl.value = getTodayKst();
+      try {
+        const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
+        if (prefs.taName) taNameEl.value = prefs.taName;
+        if (prefs.timeSlot) {
+          const r = document.querySelector(`input[name="timeSlot"][value="${prefs.timeSlot}"]`);
+          if (r) r.checked = true;
+        }
+      } catch (_) {}
+    }
+
+    function savePrefs(taName, timeSlot) {
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify({ taName, timeSlot }));
+      } catch (_) {}
+    }
+
+    // 특이사항 학생 카드 관리
+    function updateStudentNumbers() {
+      const cards = studentList.querySelectorAll(".student-card");
+      cards.forEach((card, idx) => {
+        card.querySelector(".sc-no").textContent = String(idx + 1);
+      });
+      addStudentBtn.style.display = cards.length >= 9 ? "none" : "block";
+    }
+
+    function addStudentCard() {
+      const cards = studentList.querySelectorAll(".student-card");
+      if (cards.length >= 9) return;
+      studentCardSeq += 1;
+      const uid = studentCardSeq;
+
+      const card = document.createElement("div");
+      card.className = "student-card";
+      card.innerHTML = `
+        <div class="sc-head">
+          <span class="sc-badge"><span class="sc-no">1</span>특이사항 학생</span>
+          <button type="button" class="del-btn">삭제</button>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="sname-${uid}">학생 이름</label>
+            <span class="req">필수</span>
+          </div>
+          <input type="text" id="sname-${uid}" class="s-name" maxlength="20" placeholder="예: 김민준">
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="lbl">상태 태그 (복수 선택 가능)</span>
+          </div>
+          <div class="chips">
+            ${STATUS_TAGS.map((tag) => `
+              <label class="chip-opt">
+                <input type="checkbox" class="s-tag" value="${tag}">
+                <span class="chip-pill">${tag}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="lbl">긴급도</span>
+          </div>
+          <div class="g3" role="radiogroup" aria-label="긴급도">
+            <label class="seg-opt urg-opt">
+              <input type="radio" name="urg-${uid}" value="참고" checked>
+              <span class="seg-btn">참고</span>
+            </label>
+            <label class="seg-opt urg-opt">
+              <input type="radio" name="urg-${uid}" value="강사 확인 필요">
+              <span class="seg-btn">강사 확인 필요</span>
+            </label>
+            <label class="seg-opt urg-opt">
+              <input type="radio" name="urg-${uid}" value="학부모 연락 권장">
+              <span class="seg-btn">학부모 연락 권장</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="smemo-${uid}">한 줄 관찰 메모</label>
+          </div>
+          <input type="text" id="smemo-${uid}" class="s-memo" maxlength="200" placeholder="예: 대수 풀이법 적용 안 되고 전개로만 풀려 함 / 다음 회차 재점검 필요">
+        </div>
+      `;
+
+      card.querySelector(".del-btn").addEventListener("click", () => {
+        card.remove();
+        updateStudentNumbers();
+        studentsErrMsg.style.display = "none";
+      });
+
+      card.querySelector(".s-name").addEventListener("input", () => {
+        studentsErrMsg.style.display = "none";
+      });
+
+      studentList.appendChild(card);
+      updateStudentNumbers();
+    }
+
+    addStudentBtn.addEventListener("click", addStudentCard);
+
+    noSpecialEl.addEventListener("change", () => {
+      studentsWrap.classList.toggle("is-hidden", noSpecialEl.checked);
+      studentsErrMsg.style.display = "none";
+      if (!noSpecialEl.checked && studentList.children.length === 0) {
+        addStudentCard();
+      }
+    });
+
+    // 입력 시 오류 해제
+    [workDateEl, taNameEl, roundEl, topQuestionsEl].forEach((el) => {
+      el.addEventListener("input", () => el.closest(".field").classList.remove("invalid"));
+      el.addEventListener("change", () => el.closest(".field").classList.remove("invalid"));
+    });
+
+    document.querySelectorAll('input[name="timeSlot"]').forEach((r) => {
+      r.addEventListener("change", () => document.getElementById("f-slot").classList.remove("invalid"));
+    });
+
+    document.querySelectorAll('input[name="overallMood"]').forEach((r) => {
+      r.addEventListener("change", () => document.getElementById("f-mood").classList.remove("invalid"));
+    });
+
+    // 카톡 공유용 요약 포맷 생성
+    function buildSummaryText(p) {
+      const lines = [
+        `[클리닉 2분 리포트] ${p.workDate} (${p.round})`,
+        `· 타임 : ${p.timeSlot}`,
+        `· 조교 : ${p.taName}${p.headcount ? ` (출석 ${p.headcount}명)` : ""}`,
+        ...(p.attendanceNote ? [`· 출결특이 : ${p.attendanceNote}`] : []),
+        `· 전반 분위기 : ${p.overallMood}`,
+        `· 공통 질문 다발 : ${p.topQuestions}`,
+        ""
+      ];
+
+      if (p.students.length === 0) {
+        lines.push("■ 특이사항 학생 : 없음 (전원 무난)");
+      } else {
+        lines.push(`■ 특이사항 학생 (${p.students.length}명)`);
+        p.students.forEach((s, i) => {
+          const tagStr = s.tags.length ? ` [${s.tags.join(", ")}]` : "";
+          const urgMark = s.urgency === "학부모 연락 권장" ? "🚨" : s.urgency === "강사 확인 필요" ? "⚠️" : "·";
+          lines.push(`${i + 1}. ${urgMark} ${s.name} (${s.urgency})${tagStr}`);
+          if (s.memo) lines.push(`   ↳ ${s.memo}`);
+        });
+      }
+
+      if (p.opsNote) {
+        lines.push("", `■ 운영 전달사항 : ${p.opsNote}`);
+      }
+
+      return lines.join("\n");
+    }
+
+    // 검증 & 데이터 수집
+    function validateAndCollect() {
+      let firstInvalid = null;
+      const markInvalid = (id) => {
+        const el = document.getElementById(id);
+        el.classList.add("invalid");
+        if (!firstInvalid) firstInvalid = el;
+      };
+
+      const workDate = workDateEl.value.trim();
+      if (!workDate) markInvalid("f-date");
+
+      const taName = taNameEl.value.trim();
+      if (!taName) markInvalid("f-ta");
+
+      const slotEl = document.querySelector('input[name="timeSlot"]:checked');
+      if (!slotEl) markInvalid("f-slot");
+
+      const round = roundEl.value;
+      if (!round) markInvalid("f-round");
+
+      const moodEl = document.querySelector('input[name="overallMood"]:checked');
+      if (!moodEl) markInvalid("f-mood");
+
+      const topQuestions = topQuestionsEl.value.trim();
+      if (!topQuestions) markInvalid("f-topq");
+
+      const students = [];
+      studentsErrMsg.style.display = "none";
+
+      if (!noSpecialEl.checked) {
+        const cards = Array.from(studentList.querySelectorAll(".student-card"));
+        for (const card of cards) {
+          const name = card.querySelector(".s-name").value.trim();
+          const tags = Array.from(card.querySelectorAll(".s-tag:checked")).map((c) => c.value);
+          const urgencyEl = card.querySelector('input[type="radio"]:checked');
+          const urgency = urgencyEl ? urgencyEl.value : "참고";
+          const memo = card.querySelector(".s-memo").value.trim();
+
+          if (!name && (tags.length > 0 || memo)) {
+            studentsErrMsg.textContent = "기록 중인 특이사항 학생의 이름을 입력해 주세요.";
+            studentsErrMsg.style.display = "block";
+            if (!firstInvalid) firstInvalid = card;
+          } else if (name) {
+            students.push({ name, tags, urgency, memo });
+          }
+        }
+
+        if (students.length === 0 && !firstInvalid) {
+          studentsErrMsg.textContent = "특이사항 학생을 1명 이상 입력하거나 '오늘 특이사항 학생 없음'을 체크해 주세요.";
+          studentsErrMsg.style.display = "block";
+          firstInvalid = studentsWrap;
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return null;
+      }
+
+      return {
+        submittedAt: new Date().toISOString(),
+        workDate,
+        taName,
+        timeSlot: slotEl.value,
+        round,
+        headcount: headcountEl.value.trim(),
+        attendanceNote: attendanceNoteEl.value.trim(),
+        overallMood: moodEl.value,
+        topQuestions,
+        students,
+        opsNote: opsNoteEl.value.trim()
+      };
+    }
+
+    // 제출 처리
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+
+      const payload = validateAndCollect();
+      if (!payload) {
+        statusMsg.textContent = "필수 항목을 확인해 주세요.";
+        statusMsg.className = "status err";
+        return;
+      }
+
+      savePrefs(payload.taName, payload.timeSlot);
+      const summaryText = buildSummaryText(payload);
+
+      if (!CONFIG.REPORT_SCRIPT_URL) {
+        doneTitle.textContent = "2분 리포트 요약이 완성되었습니다";
+        doneSub.textContent = "구글 시트 URL 연결 전 상태입니다. 아래 버튼을 눌러 카톡으로 바로 보고해 주세요.";
+        copyPreview.textContent = summaryText;
+        form.style.display = "none";
+        doneCard.classList.add("show");
+        doneCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "리포트 저장 중...";
+      statusMsg.textContent = "구글 시트에 기록하고 있습니다...";
+
+      try {
+        const res = await fetch(CONFIG.REPORT_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+        const result = await res.json();
+        if (!res.ok || !result.ok) {
+          throw new Error(result && result.error ? result.error : "저장 중 오류가 발생했습니다.");
+        }
+
+        doneTitle.textContent = "클리닉 리포트가 시트에 저장되었습니다";
+        doneSub.textContent = "수고하셨습니다! 필요 시 아래 버튼으로 카톡 보고용 요약도 복사할 수 있습니다.";
+        copyPreview.textContent = summaryText;
+        form.style.display = "none";
+        doneCard.classList.add("show");
+        doneCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "클리닉 2분 리포트 제출";
+        statusMsg.textContent = "저장 중 오류가 발생했습니다. 다시 시도하거나 카톡으로 직접 전달해 주세요.";
+        statusMsg.className = "status err";
+        console.error(err);
+      }
+    });
+
+    // 카톡 요약 복사
+    copySummaryBtn.addEventListener("click", async () => {
+      const text = copyPreview.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = copySummaryBtn.textContent;
+        copySummaryBtn.textContent = "복사 완료! 카톡에 붙여넣기 하세요";
+        setTimeout(() => { copySummaryBtn.textContent = orig; }, 2200);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        copySummaryBtn.textContent = "복사 완료!";
+      }
+    });
+
+    // 새 리포트 작성
+    newReportBtn.addEventListener("click", () => {
+      doneCard.classList.remove("show");
+      form.style.display = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "클리닉 2분 리포트 제출";
+      statusMsg.textContent = "";
+      topQuestionsEl.value = "";
+      attendanceNoteEl.value = "";
+      opsNoteEl.value = "";
+      studentList.innerHTML = "";
+      noSpecialEl.checked = false;
+      studentsWrap.classList.remove("is-hidden");
+      addStudentCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 초기화
+    loadPrefs();
+    addStudentCard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조교 온보딩 매뉴얼 · 두각학원 신재훈수학</title>
+  <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 클리닉 조교 · 행정 조교 온보딩 매뉴얼">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #F4F4F1;
+      --card: #FFFFFF;
+      --surface: #F8F8F6;
+      --ink: #18181B;
+      --ink-hover: #27272A;
+      --ink-soft: #3F3F46;
+      --sub: #63636B;
+      --muted: #9A9AA2;
+      --line: #E5E5E0;
+      --edge: #D4D4CE;
+      --warn-bg: #FEF2F2;
+      --warn-line: #FECACA;
+      --warn-ink: #B91C1C;
+      --ok: #15803D;
+      --ok-bg: #F0FDF4;
+      --shadow: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.62 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 88px;
+    }
+
+    @media (min-width: 640px) {
+      .wrap {
+        padding: 36px 20px 96px;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 24px 28px 26px;
+      }
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .brand img {
+        height: 38px;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--edge);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .pill-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--ink-hover);
+    }
+
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 29px;
+      }
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--sub);
+    }
+
+    /* Tabs */
+    .tabs {
+      margin-top: 18px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .tab-btn {
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--sub);
+      font: inherit;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(24, 24, 27, 0.045);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.16);
+    }
+
+    .tab-btn .t-main {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .tab-btn .t-sub {
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+
+    @media (max-width: 480px) {
+      .tab-btn .t-main {
+        font-size: 13.5px;
+      }
+      .tab-btn .t-sub {
+        display: none;
+      }
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .sec {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px 24px;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .num-badge {
+      height: 23px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .bul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .bul li {
+      position: relative;
+      padding-left: 14px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .bul li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bul b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tag-dark,
+    .tag-soft,
+    .tag-warn {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+
+    .tag-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .tag-soft {
+      background: #ECECE8;
+      color: var(--ink-soft);
+    }
+
+    .tag-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-line);
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.58;
+      margin-bottom: 14px;
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: #7F1D1D;
+    }
+
+    .callout.warn strong {
+      color: var(--warn-ink);
+    }
+
+    .callout.info {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    /* 4-step protocol grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .step-no {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sub);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Playbook Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #FFFFFF;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .code-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chk-item:hover {
+      border-color: var(--ink-soft);
+      background: #FFFFFF;
+    }
+
+    .chk-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .chk-item span {
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .chk-item.done {
+      background: var(--ok-bg);
+      border-color: #BBF7D0;
+    }
+
+    .chk-item.done span {
+      color: var(--ok);
+      text-decoration: line-through;
+    }
+
+    .chk-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .reset-link {
+      border: 0;
+      background: transparent;
+      color: var(--sub);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Timeline blocks for Admin TA */
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tl-group {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tl-time {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tl-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .cta-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #D4D4D8;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Info 2-col grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .info-tile .k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .info-tile .v {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Print Section Headers (Hidden on screen) */
+    .print-section-banner {
+      display: none;
+    }
+
+    /* A4 Print / PDF Optimization */
+    @page {
+      size: A4;
+      margin: 14mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-actions,
+      .tabs,
+      .chk-footer,
+      .cta-box,
+      .no-print {
+        display: none !important;
+      }
+
+      .hero {
+        box-shadow: none;
+        border: 1px solid #D4D4CE;
+        border-top: 3px solid #18181B;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        page-break-after: avoid;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #D4D4CE;
+        padding: 14px 16px;
+        break-inside: avoid;
+      }
+
+      .sec {
+        margin-bottom: 12px;
+      }
+
+      /* 전체 인쇄 모드일 때 모든 탭 펼침 */
+      body.print-all .panel {
+        display: block !important;
+      }
+
+      body.print-all .print-section-banner {
+        display: block !important;
+        font-size: 13pt;
+        font-weight: 800;
+        color: #18181B;
+        border-bottom: 2px solid #18181B;
+        padding-bottom: 4px;
+        margin: 16px 0 10px;
+        page-break-after: avoid;
+      }
+
+      body.print-all .panel + .panel {
+        page-break-before: always;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- 상단 헤더 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="assets/logo.png" alt="신재훈수학 SHINJAEHOONMATH">
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="pill-btn" id="printCurrentBtn">현재 탭 PDF 저장</button>
+          <button type="button" class="pill-btn primary" id="printAllBtn">전체 매뉴얼 PDF 저장</button>
+        </div>
+      </div>
+
+      <span class="eyebrow-chip">두각학원 신재훈T · 1월 겨울방학특강 운영 기준서</span>
+      <h1>클리닉 · 행정 조교 온보딩 매뉴얼</h1>
+      <p class="hero-desc">첫 출근 전 반드시 숙지해야 하는 근무 수칙, 질의응답 기준, [대수] 풀이법 핵심, 행정 체크리스트를 정리한 공식 매뉴얼입니다.</p>
+
+      <div class="tabs" role="tablist" aria-label="매뉴얼 영역 선택">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="common">
+          <span class="t-main">01 공통 수칙</span>
+          <span class="t-sub">근무 · 복장 · 비상연락</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clinic">
+          <span class="t-main">02 클리닉 조교</span>
+          <span class="t-sub">질의응답 · 대수 풀이법</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="admin">
+          <span class="t-main">03 행정 조교</span>
+          <span class="t-sub">타임라인 · 채점 · 시트</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: 공통 수칙 -->
+    <!-- ============================================================ -->
+    <div class="panel active" id="panel-common">
+      <div class="print-section-banner">PART 1. 공통 근무 수칙</div>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">01</span>
+              <h2 class="card-title">근무 기본 정보 · 비상 연락망</h2>
+            </div>
+            <span class="card-sub">한티역 인근 두각학원</span>
+          </div>
+          <div class="info-grid">
+            <div class="info-tile">
+              <div class="k">담당 강사 / 비상 연락처</div>
+              <div class="v">신재훈T · <a href="tel:010-8782-1068">010-8782-1068</a></div>
+            </div>
+            <div class="info-tile">
+              <div class="k">출근 기준 시간</div>
+              <div class="v">배정 타임 시작 <b>15분 전</b> 도착 (세팅 완료)</div>
+            </div>
+            <div class="info-tile">
+              <div class="k">식사 지원</div>
+              <div class="v">당일 2개 타임 연속 근무 시 중식/석식 지원 (학원 내 식당)</div>
+            </div>
+            <div class="info-tile">
+              <div class="k">필수 지참물 (해당자)</div>
+              <div class="v">개인 Windows 노트북(Mac 제외) · 충전기 · 필기구</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">02</span>
+              <h2 class="card-title">전 조교 공통 필수 수칙</h2>
+            </div>
+            <span class="card-sub">위반 시 경고 및 계약 조기 종료 가능</span>
+          </div>
+          <ul class="bul">
+            <li><span class="tag-dark">출결</span> <b>전 회차 무단 결근 및 지각 절대 불가.</b> 불가피한 응급 상황 발생 시 최소 24시간 전(당일 응급 시 즉시) 신재훈T에게 전화로 연락합니다.</li>
+            <li><span class="tag-dark">휴대폰</span> <b>근무 시간 동안 개인 휴대폰 사용을 전면 제한합니다.</b> (무음 보관, 업무용 연락·리포트 작성 외 사용 금지)</li>
+            <li><span class="tag-dark">복장·태도</span> 단정한 복장을 유지하며, 학생에게 항상 존댓말 또는 예의 있는 반말(학년·분위기에 맞춰 일관되게)과 차분한 톤으로 응대합니다.</li>
+            <li><span class="tag-dark">보안</span> 자체 교재·워크북·테스트지·손필기 해설·학생 개인정보(성적/연락처)는 <b>외부 유출, 사진 촬영, 타 학원 공유를 엄격히 금지</b>합니다.</li>
+            <li><span class="tag-dark">소통</span> 학부모님께 직접 문의가 올 경우 임의로 답변하지 않고, <i>"확인 후 선생님께서 직접 연락드리도록 전달하겠습니다"</i>라고 안내한 뒤 신재훈T께 즉시 공유합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">03</span>
+              <h2 class="card-title">첫 출근 전 온보딩 자가 점검표</h2>
+            </div>
+            <span class="card-sub">체크 상태는 이 기기에 자동 저장됩니다</span>
+          </div>
+          <div class="checklist" data-group="common">
+            <label class="chk-item">
+              <input type="checkbox" data-id="c1">
+              <span>두각학원 정확한 건물 위치 및 출근 동선 확인 (시작 15분 전 도착 기준)</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" data-id="c2">
+              <span>신재훈T 연락처(010-8782-1068) 저장 및 단톡방/업무 채널 입장 완료</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" data-id="c3">
+              <span>본인 배정 타임(요일·시간·회차) 및 1월 1일(금) 화목반 일정 최종 확인</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" data-id="c4">
+              <span>[클리닉 조교] 대수/미적분1 사전 제공 해설·풀이법(Playbook) 학습 완료</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" data-id="c5">
+              <span>[행정 조교] 개인 Windows 노트북(한글 HWP · 엑셀 동작) 및 충전기 점검 완료</span>
+            </label>
+          </div>
+          <div class="chk-footer">
+            <span id="commonProgress">0 / 5 완료</span>
+            <button type="button" class="reset-link" data-reset="common">체크 초기화</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: 클리닉 조교 매뉴얼 -->
+    <!-- ============================================================ -->
+    <div class="panel" id="panel-clinic">
+      <div class="print-section-banner">PART 2. 클리닉 조교 실전 매뉴얼</div>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">01</span>
+              <h2 class="card-title">클리닉 운영 원칙 및 역할</h2>
+            </div>
+            <span class="card-sub">조교 1명당 학생 9명 내외 배정</span>
+          </div>
+          <ul class="bul">
+            <li><b>핵심 목표</b> : 학생이 해설지를 베끼고 끝내는 것이 아니라, <b>신재훈T 수업 풀이법으로 스스로 식을 세우고 답을 낼 수 있게</b> 만드는 것이 클리닉의 본질입니다.</li>
+            <li><b>담당 업무</b> : 배정 학생 9명 내외의 숙제·교재·퀴즈 질의응답, 오답 재풀이 확인, 클리닉 종료 직후 <b>2분 리포트</b> 제출.</li>
+            <li><b>사전 준비</b> : 숙제·퀴즈의 정답과 해설은 미리 제공됩니다. 특히 <b>[대수] 과목은 아래 신재훈T 풀이법(11선)을 반드시 사전 학습</b>하고 출근해야 합니다. (수능 1등급 실력 기준 30분~1시간 소요)</li>
+            <li><b>시간 배분</b> : 한 학생에게 10분 이상 묶이지 않도록 주의합니다. 길어지는 문항은 핵심 힌트만 주고 스스로 풀 시간을 준 뒤 다른 학생을 순회하세요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">02</span>
+              <h2 class="card-title">질의응답 4단계 표준 프로토콜</h2>
+            </div>
+            <span class="card-sub">정답 바로 풀어주기 금지</span>
+          </div>
+          <div class="steps-grid">
+            <div class="step-box">
+              <div class="step-no">STEP 1 · 진단</div>
+              <h3>학생 풀이 흔적부터 확인</h3>
+              <p>질문을 받으면 곧바로 해설하지 말고 <b>"어디까지 해봤어?"</b>를 먼저 물어봅니다. 아예 백지 상태라면 조건 밑줄 긋기와 그래프 개형 그리기부터 시킵니다.</p>
+            </div>
+            <div class="step-box">
+              <div class="step-no">STEP 2 · 연결</div>
+              <h3>신재훈T 풀이법으로 트리거 제시</h3>
+              <p>조교 개인의 대학식·편법 풀이 대신 <b>수업에서 배운 키워드</b>(예: 하지두점, 징검다리, 반갈선 등)를 먼저 떠올리게 유도해 수업과 클리닉의 논리를 100% 일치시킵니다.</p>
+            </div>
+            <div class="step-box">
+              <div class="step-no">STEP 3 · 검증</div>
+              <h3>끝까지 학생 손으로 마무리</h3>
+              <p>핵심 아이디어를 짚어준 뒤 <b>계산 마무리는 반드시 학생이 직접</b> 쓰도록 두고 다음 학생을 순회합니다. 3~5분 뒤 돌아와 정답 도달 여부를 확인합니다.</p>
+            </div>
+            <div class="step-box">
+              <div class="step-no">STEP 4 · 기록</div>
+              <h3>반복 막힘 · 특이사항 메모</h3>
+              <p>같은 개념에서 2회 이상 막히거나 숙제 이행률이 현저히 낮은 학생은 간단히 메모해 두었다가 <b>클리닉 종료 직후 2분 리포트</b>로 보고합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">03</span>
+              <h2 class="card-title">[대수] 신재훈T 풀이법 사전 학습 가이드 (핵심 11선)</h2>
+            </div>
+            <span class="card-sub">출근 전 필수 숙지</span>
+          </div>
+
+          <div class="callout warn">
+            <strong>⚠️ 교육과정 선행 도구 전면 금지 (필독)</strong><br>
+            <b>[대수]</b> 질의응답 시 <b>미적분1의 도함수(f'(x)), 극대·극소 미분 판정, 적분(∫), 함수 극한(lim), 로피탈 정리</b>를 절대 사용하지 마세요. 모든 최대·최소·교점·넓이는 단조성, 치환 이차식, 대칭·평행이동, 잘라 붙이기로만 지도합니다.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>코드</th>
+                  <th>풀이 테크닉 명칭</th>
+                  <th>언제 쓰는가 (발동 조건) & 핵심 루틴</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="code-chip">ALG-01</span></td>
+                  <td><b>거듭제곱근 번역 & =N 세팅</b></td>
+                  <td>실수인 n제곱근 → 무조건 <b>xⁿ = a</b> 실근 개수로 번역 ('실수' 빠지면 복소수 n개 주의). 지수·로그 자연수/정수 조건은 무조건 <b>= N</b>으로 두고 지수 역표현·약수 판정.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-02</span></td>
+                  <td><b>대소 비교 3대 원칙 & =k 세팅</b></td>
+                  <td>① 뺄셈 ② 나눗셈(양수일 때 1 비교) ③ 그래프 함숫값 비교. 연쇄 등식 <b>aˣ = bʸ = cᶻ</b>는 무조건 <b>= k</b>로 세팅 후 지수 역수 합·차 합체.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-03</span></td>
+                  <td><b>하지두점 / 하로두점</b></td>
+                  <td>한 지수·로그곡선 위 두 점의 차(Δx, Δy)가 주어지면 <b>점근선으로부터의 거리 비 l : aᵏl</b>로 일차방정식 1줄 처리. 평행이동 두 곡선은 한 곡선으로 옮겨 합체.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-04</span></td>
+                  <td><b>역함수 기하 변환 3종</b></td>
+                  <td>기울기 -1 직선 교점은 <b>y = x 대칭</b>. 평행이동이 어긋난 역함수는 <b>'징검다리'</b>(진짜 역함수) 경유. <b>y = x 대칭 + 축대칭 = 90° 회전</b>(직각이등변 활용).</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-05</span></td>
+                  <td><b>방·부등식 실전 4원칙</b></td>
+                  <td>로그부등식은 작은 쪽에만 붙여 <b>A ≥ B &gt; 0</b> 1줄 통합. <b>aˣ = t &gt; 0</b> 치환 시 <b>α &lt; 0 &lt; β ⇔ 0 &lt; t₁ &lt; 1 &lt; t₂</b>. 격자점은 로그=가로선, 지수=세로선 기준.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-06</span></td>
+                  <td><b>교점 합답형 기하 판독</b></td>
+                  <td>기준점 <b>비교기준 x = c</b> 함숫값 비교, 지저분한 무리수는 중간 <b>'매개수'</b> 끼워넣기, <b>(y₂-y₁)/(x₂-x₁)</b> 기울기 전환, 지수곡선 <b>y₁y₂ → a^(x₁+x₂)</b> 환원.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-07</span></td>
+                  <td><b>적분 없는 넓이 '잘라 붙이기'</b></td>
+                  <td>평행이동된 지수·로그곡선이나 삼각함수 1주기 넓이는 합동 조각을 이동시켜 <b>직사각형·평행사변형(밑변×높이)</b>으로 1줄 계산.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-08</span></td>
+                  <td><b>단위원 통일 판독</b></td>
+                  <td><b>sin = y, cos = x, tan = 기울기</b>로 단위원 1개에서 방·부등식·등분각 대칭 쌍 처리. 삼각비 1개 주어지면 직각삼각형으로 크기 구한 뒤 사분면 부호 부여.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-09</span></td>
+                  <td><b>주기 비율(p) · 반갈선 · 출발!</b></td>
+                  <td>진폭 절반(±1/2|a|) <b>반갈선</b>은 중앙선에서 <b>1/12 p</b>, 극점에서 <b>1/6 p</b>. <b>출발!</b> 지점으로 평행이동 판독. <b>실근 합 = 대칭축×개수</b>, 반주기 합 = 2×중앙선.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-10</span></td>
+                  <td><b>치환 삼각방정식 2단 연동</b></td>
+                  <td>|S|≤1, |C|≤1 범위에서 부호 고정 인수는 즉시 소거, 범위 밖 근 <b>Cut!</b> 실근 개수 f(k)는 <b>y = g(t)</b>와 <b>y = sin x / cos x</b> 2단 그래프 나란히 배치해 판독.</td>
+                </tr>
+                <tr>
+                  <td><span class="code-chip">ALG-11</span></td>
+                  <td><b>삼각함수 각 단축 2종</b></td>
+                  <td>두 각의 차/합 = π/2이면 한쪽을 α로 치환해 각변환 통일(치역 미니 그래프 필수). 양 끝 합 = π/2이면 <b>여각 짝짓기</b>(cos²/sin² 합 = n/2, tan 곱 = 1).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="cta-box">
+          <div>
+            <h3>클리닉 종료 직후 · 2분 리포트 작성</h3>
+            <p>퇴근 전 스마트폰으로 공통 질문 문항과 특이 학생(1~3명)만 기록해 주세요. 선생님 시트에 자동 누적됩니다.</p>
+          </div>
+          <a class="cta-btn" href="report.html">클리닉 2분 리포트 열기 →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: 행정 조교 매뉴얼 -->
+    <!-- ============================================================ -->
+    <div class="panel" id="panel-admin">
+      <div class="print-section-banner">PART 3. 행정 조교 실전 매뉴얼</div>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">01</span>
+              <h2 class="card-title">타임라인 업무 체크리스트</h2>
+            </div>
+            <span class="card-sub">매일 출근 시 순서대로 점검</span>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-group">
+              <div class="tl-head">
+                <span class="tl-time">시작 15분 전</span>
+                <span class="tl-title">출근 직후 · 수업 세팅</span>
+              </div>
+              <div class="checklist" data-group="admin">
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a1">
+                  <span>Windows 노트북 세팅 및 금일 회차 출석부 · 채점 시트 열기</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a2">
+                  <span>당일 배부할 교재 · 주간 테스트지 · 오답모음/변형모음.ZIP 인쇄 수량 확인 및 책상 세팅</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a3">
+                  <span>학생 등원 출결 체크 (수업 시작 5분 경과 미등원 학생은 명단 정리 후 강사/데스크 보고)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="tl-group">
+              <div class="tl-head">
+                <span class="tl-time">수업 진행 중</span>
+                <span class="tl-title">숙제 검사 · 테스트 채점 · 성적 입력</span>
+              </div>
+              <div class="checklist" data-group="admin">
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a4">
+                  <span>학생 워크북 숙제 이행 여부(완료 / 부분완료 / 미완료) 확인 및 시트 기입</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a5">
+                  <span>주간 테스트지 수거 후 정답지 기준 정확 채점 (부분점수·서술형 기준 모호 시 강사 확인)</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a6">
+                  <span>표준 구글시트에 학생별 문항 정오(O/X) 및 총점 입력 완료 · 오탈자 2차 검수</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="tl-group">
+              <div class="tl-head">
+                <span class="tl-time">종료 직후 ~ 퇴근</span>
+                <span class="tl-title">배부 · 오답 자료 정리 · 인수인계</span>
+              </div>
+              <div class="checklist" data-group="admin">
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a7">
+                  <span>채점 완료된 테스트지 반환 및 클리닉 조교에게 금일 오답 다발 문항 공유</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a8">
+                  <span>결석생 자료(교재·프린트·테스트지) 별도 파일에 이름 표기 후 지정 위치 보관</span>
+                </label>
+                <label class="chk-item">
+                  <input type="checkbox" data-id="a9">
+                  <span>다음 회차 인쇄 필요 수량·비품 부족 여부 확인 후 신재훈T께 마감 보고</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="chk-footer">
+            <span id="adminProgress">0 / 9 완료</span>
+            <button type="button" class="reset-link" data-reset="admin">금일 체크 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">02</span>
+              <h2 class="card-title">채점 · 성적 입력 · 문서 작업 기준</h2>
+            </div>
+            <span class="card-sub">정확도 최우선</span>
+          </div>
+          <div class="callout info">
+            <strong>데이터 입력이 정확해야 개인별 오답지·학부모 리포트가 정확합니다.</strong><br>
+            성적 시트 한 칸의 오입력은 학부모님 문자 오류로 직결됩니다. 입력 완료 후 반드시 <b>학생 총점 = 시트 합계</b>가 일치하는지 1회 대조해 주세요.
+          </div>
+          <ul class="bul">
+            <li><b>정오 표기 통일</b> : 표준 시트에서 정해진 기호(예: 정답 <code>O</code> / 오답 <code>X</code> 또는 <code>1/0</code>)를 임의로 바꾸지 말고 그대로 유지합니다.</li>
+            <li><b>동명이인 구분</b> : 동명이인이 있는 경우 반드시 학교명 또는 전화번호 뒷자리(예: <code>김민준(중동)</code>)를 붙여 혼선을 방지합니다.</li>
+            <li><b>결시생 처리</b> : 미응시 학생은 <code>0</code>점이 아니라 <b>빈칸 또는 <code>결시</code></b>로 기입해 반 평균·문항 정답률이 왜곡되지 않게 합니다.</li>
+            <li><b>파일명 규칙</b> : HWP·엑셀·PDF 수정본 저장 시 원본을 덮어쓰지 말고 날짜·버전을 붙입니다. (예: <code>260106_대수_2회차_성적표_v1.xlsx</code>)</li>
+            <li><b>개인정보 보호</b> : 작업 완료 후 공용 PC나 학원 프린터에 학생 성적표가 방치되지 않도록 즉시 회수·삭제합니다.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const panels = {
+      common: document.getElementById("panel-common"),
+      clinic: document.getElementById("panel-clinic"),
+      admin: document.getElementById("panel-admin")
+    };
+
+    function activateTab(tabKey, syncUrl = true) {
+      const key = panels[tabKey] ? tabKey : "common";
+      tabBtns.forEach((btn) => {
+        const on = btn.dataset.tab === key;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Object.entries(panels).forEach(([k, el]) => {
+        el.classList.toggle("active", k === key);
+      });
+
+      if (syncUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (key === "common") {
+          url.searchParams.delete("role");
+        } else {
+          url.searchParams.set("role", key);
+        }
+        window.history.replaceState(null, "", url.toString());
+      }
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab, true));
+    });
+
+    // URL 파라미터 (?role=clinic 또는 ?role=admin) 지원
+    const initialRole = (new URLSearchParams(window.location.search).get("role") || "").toLowerCase();
+    activateTab(panels[initialRole] ? initialRole : "common", false);
+
+    // PDF / 인쇄 버튼
+    document.getElementById("printCurrentBtn").addEventListener("click", () => {
+      document.body.classList.remove("print-all");
+      window.print();
+    });
+
+    document.getElementById("printAllBtn").addEventListener("click", () => {
+      document.body.classList.add("print-all");
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-all"), 500);
+    });
+
+    // 체크리스트 localStorage 저장
+    const STORAGE_KEY = "dugak_ta_manual_checks_v1";
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      savedChecks = {};
+    }
+
+    function updateGroupProgress(group) {
+      const inputs = Array.from(document.querySelectorAll(`.checklist[data-group="${group}"] input[type="checkbox"]`));
+      const doneCount = inputs.filter((i) => i.checked).length;
+      const el = document.getElementById(group + "Progress");
+      if (el) el.textContent = `${doneCount} / ${inputs.length} 완료`;
+    }
+
+    document.querySelectorAll('.checklist input[type="checkbox"]').forEach((input) => {
+      const id = input.dataset.id;
+      const group = input.closest(".checklist").dataset.group;
+      if (savedChecks[id]) {
+        input.checked = true;
+        input.closest(".chk-item").classList.add("done");
+      }
+
+      input.addEventListener("change", () => {
+        savedChecks[id] = input.checked;
+        input.closest(".chk-item").classList.toggle("done", input.checked);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+        } catch (_) {}
+        updateGroupProgress(group);
+      });
+    });
+
+    document.querySelectorAll(".reset-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.reset;
+        document.querySelectorAll(`.checklist[data-group="${group}"] input[type="checkbox"]`).forEach((input) => {
+          input.checked = false;
+          input.closest(".chk-item").classList.remove("done");
+          delete savedChecks[input.dataset.id];
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+        } catch (_) {}
+        updateGroupProgress(group);
+      });
+    });
+
+    updateGroupProgress("common");
+    updateGroupProgress("admin");
+  </script>
+</body>
+</html>
