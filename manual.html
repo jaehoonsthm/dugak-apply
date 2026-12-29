@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>조교 온보딩 매뉴얼 · 두각학원 신재훈수학</title>
-  <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 클리닉 조교 · 행정 조교 온보딩 매뉴얼">
+  <meta name="description" content="두각학원 신재훈T 1월 겨울방학특강 행정 조교 · 클리닉(질답) 조교 실전 온보딩 매뉴얼">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -23,8 +23,12 @@
       --warn-bg: #FEF2F2;
       --warn-line: #FECACA;
       --warn-ink: #B91C1C;
+      --amber-bg: #FFFBEB;
+      --amber-line: #FDE68A;
+      --amber-ink: #92400E;
       --ok: #15803D;
       --ok-bg: #F0FDF4;
+      --ok-line: #BBF7D0;
       --shadow: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
     }
 
@@ -41,7 +45,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 400 15px/1.62 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font: 400 15px/1.64 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       letter-spacing: -0.015em;
       word-break: keep-all;
     }
@@ -51,8 +55,15 @@
       text-decoration: none;
     }
 
+    .ext-link {
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .wrap {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 24px 16px 88px;
     }
@@ -236,7 +247,7 @@
 
     @media (max-width: 480px) {
       .tab-btn .t-main {
-        font-size: 13.5px;
+        font-size: 13px;
       }
       .tab-btn .t-sub {
         display: none;
@@ -253,7 +264,7 @@
     }
 
     .sec {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card {
@@ -314,6 +325,30 @@
       font-weight: 600;
     }
 
+    .sub-h {
+      margin: 18px 0 9px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-h:first-child {
+      margin-top: 0;
+    }
+
+    .sub-h::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Lists */
     .bul {
       margin: 0;
       padding: 0;
@@ -344,9 +379,52 @@
       font-weight: 700;
     }
 
+    .num-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: item;
+      display: grid;
+      gap: 10px;
+      font-size: 14.3px;
+    }
+
+    .num-list > li {
+      counter-increment: item;
+      position: relative;
+      padding-left: 30px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .num-list > li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-list b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Tags & Keyboard keys */
     .tag-dark,
     .tag-soft,
-    .tag-warn {
+    .tag-warn,
+    .tag-ok {
       display: inline-block;
       padding: 1px 7px;
       border-radius: 5px;
@@ -372,13 +450,126 @@
       border: 1px solid var(--warn-line);
     }
 
-    /* Callout boxes */
+    .tag-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-line);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--edge);
+      border-bottom-width: 2px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
+    code {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #EFEFEB;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* UI Navigation Breadcrumb Pills */
+    .flow-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .path-chip.accent {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .path-arrow {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Philosophy / Quote Banner */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .philosophy-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .phil-card {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+
+    .phil-k {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #A1A1AA;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .phil-v {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .phil-v small {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #D4D4D8;
+    }
+
+    /* Callouts */
     .callout {
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-size: 14px;
       line-height: 1.58;
-      margin-bottom: 14px;
+      margin: 12px 0;
+    }
+
+    .callout:first-child {
+      margin-top: 0;
+    }
+
+    .callout:last-child {
+      margin-bottom: 0;
     }
 
     .callout.warn {
@@ -391,56 +582,224 @@
       color: var(--warn-ink);
     }
 
+    .callout.amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-line);
+      color: #78350F;
+    }
+
+    .callout.amber strong {
+      color: var(--amber-ink);
+    }
+
     .callout.info {
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink-soft);
     }
 
-    /* 4-step protocol grid */
-    .steps-grid {
+    .callout.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: #14532D;
+    }
+
+    /* Deliverables 3-col grid */
+    .deliv-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .steps-grid {
-        grid-template-columns: 1fr 1fr;
+    @media (min-width: 600px) {
+      .deliv-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .step-box {
+    .deliv-tile {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 14px 15px;
     }
 
-    .step-no {
-      font-size: 11.5px;
+    .deliv-no {
+      font-size: 11px;
       font-weight: 800;
       color: var(--sub);
       letter-spacing: 0.04em;
-      text-transform: uppercase;
       margin-bottom: 4px;
     }
 
-    .step-box h3 {
-      margin: 0 0 6px;
+    .deliv-tile h3 {
+      margin: 0 0 5px;
       font-size: 15px;
       font-weight: 800;
       color: var(--ink);
     }
 
-    .step-box p {
+    .deliv-tile p {
       margin: 0;
-      font-size: 13.8px;
-      color: var(--ink-soft);
-      line-height: 1.55;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.5;
     }
 
-    /* Playbook Table */
+    /* Info 2-col grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .info-tile .k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .info-tile .v {
+      font-size: 14.3px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    /* Routine step blocks */
+    .step-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .step-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    /* Mono sample box */
+    .mono-sample {
+      margin: 8px 0;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: #18181B;
+      color: #F4F4F5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .mono-sample .hl {
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    /* Do / Don't Script cards */
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .do-dont-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .script-card {
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 13.8px;
+      line-height: 1.58;
+    }
+
+    .script-card.good {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: #14532D;
+    }
+
+    .script-card.bad {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: #7F1D1D;
+    }
+
+    .script-card .sc-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quote-chip-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .quote-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--edge);
+      border-left: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Shortcut table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--line);
@@ -527,7 +886,7 @@
 
     .chk-item.done {
       background: var(--ok-bg);
-      border-color: #BBF7D0;
+      border-color: var(--ok-line);
     }
 
     .chk-item.done span {
@@ -555,7 +914,7 @@
       text-decoration: underline;
     }
 
-    /* Timeline blocks for Admin TA */
+    /* Timeline blocks */
     .timeline {
       display: grid;
       gap: 12px;
@@ -590,7 +949,20 @@
       color: var(--ink);
     }
 
-    /* CTA Banner */
+    /* Closing Philosophy + CTA Banner */
+    .closing-quote {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+
     .cta-box {
       background: var(--ink);
       color: #FFFFFF;
@@ -633,37 +1005,356 @@
       opacity: 0.92;
     }
 
-    /* Info 2-col grid */
-    .info-grid {
+    /* Schedule & TA Roster Cards */
+    .schedule-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .class-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+
+    .class-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 11px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--edge);
+    }
+
+    .class-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .class-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ECECE8;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .room-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .room-addr {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .shift-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
+    @media (min-width: 640px) {
+      .shift-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .shift-box {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .shift-box.admin {
+      border-left: 3px solid var(--ink);
+    }
+
+    .shift-box.clinic {
+      border-left: 3px solid #0F766E;
+    }
+
+    .shift-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .shift-role-time {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .role-pill.admin {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .role-pill.clinic {
+      background: #CCFBF1;
+      color: #115E59;
+    }
+
+    .shift-time {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shift-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .ta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Accordion (<details>) & Guide Image */
+    details.acc-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    details.acc-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 18px;
+      flex-wrap: wrap;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      details.acc-card > summary {
+        padding: 20px 24px;
+      }
+    }
+
+    details.acc-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.acc-card > summary:hover {
+      background: var(--surface);
+    }
+
+    details.acc-card[open] > summary {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .acc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .acc-toggle::after {
+      content: "▾";
+      font-size: 12px;
+      transition: transform 0.18s ease;
+    }
+
+    details[open] > summary .acc-toggle::after {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      padding: 16px 18px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .acc-body {
+        padding: 18px 24px 22px;
+      }
+    }
+
+    details.sub-acc {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    details.sub-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    details.sub-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.sub-acc > summary:hover {
+      background: var(--surface);
+    }
+
+    details.sub-acc[open] > summary {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .sub-acc-body {
+      padding: 13px 14px 14px;
+    }
+
+    .guide-img-wrap {
+      margin: 10px 0 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .guide-img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+
+    .deliv-grid.cols-2 {
+      grid-template-columns: 1fr;
+    }
+
     @media (min-width: 600px) {
-      .info-grid {
+      .deliv-grid.cols-2 {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .info-tile {
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .contact-tile {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 13px 15px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .info-tile .k {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 3px;
+    .contact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .info-tile .v {
+    .contact-who {
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
+    }
+
+    .contact-tile p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
     }
 
     /* Print Section Headers (Hidden on screen) */
@@ -674,14 +1365,14 @@
     /* A4 Print / PDF Optimization */
     @page {
       size: A4;
-      margin: 14mm 12mm;
+      margin: 13mm 11mm;
     }
 
     @media print {
       body {
         background: #FFFFFF !important;
-        font-size: 10.5pt;
-        line-height: 1.5;
+        font-size: 10pt;
+        line-height: 1.48;
       }
 
       .wrap {
@@ -701,23 +1392,52 @@
         box-shadow: none;
         border: 1px solid #D4D4CE;
         border-top: 3px solid #18181B;
-        padding: 14px 18px;
-        margin-bottom: 14px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
         page-break-after: avoid;
       }
 
       .card {
         box-shadow: none;
         border: 1px solid #D4D4CE;
-        padding: 14px 16px;
+        padding: 13px 15px;
+      }
+
+      .step-card,
+      .class-card,
+      .tl-group,
+      .phil-card,
+      .callout,
+      .script-card,
+      tr {
         break-inside: avoid;
       }
 
       .sec {
-        margin-bottom: 12px;
+        margin-bottom: 11px;
       }
 
-      /* 전체 인쇄 모드일 때 모든 탭 펼침 */
+      .phil-card {
+        background: #F4F4F1 !important;
+        color: #18181B !important;
+        border: 1px solid #18181B;
+      }
+
+      .phil-k,
+      .phil-v small {
+        color: #3F3F46 !important;
+      }
+
+      .mono-sample {
+        background: #F4F4F1 !important;
+        color: #18181B !important;
+        border: 1px solid #D4D4CE;
+      }
+
+      .mono-sample .hl {
+        color: #B91C1C !important;
+      }
+
       body.print-all .panel {
         display: block !important;
       }
@@ -729,7 +1449,7 @@
         color: #18181B;
         border-bottom: 2px solid #18181B;
         padding-bottom: 4px;
-        margin: 16px 0 10px;
+        margin: 14px 0 10px;
         page-break-after: avoid;
       }
 
@@ -739,10 +1459,6 @@
 
       .table-wrap {
         overflow: visible;
-      }
-
-      tr {
-        break-inside: avoid;
       }
     }
   </style>
@@ -756,62 +1472,86 @@
           <img src="assets/logo.png" alt="신재훈수학 SHINJAEHOONMATH">
         </div>
         <div class="hero-actions">
+          <a class="pill-btn" href="briefing.html">1장 브리핑 생성기</a>
           <button type="button" class="pill-btn" id="printCurrentBtn">현재 탭 PDF 저장</button>
           <button type="button" class="pill-btn primary" id="printAllBtn">전체 매뉴얼 PDF 저장</button>
         </div>
       </div>
 
-      <span class="eyebrow-chip">두각학원 신재훈T · 1월 겨울방학특강 운영 기준서</span>
-      <h1>클리닉 · 행정 조교 온보딩 매뉴얼</h1>
-      <p class="hero-desc">첫 출근 전 반드시 숙지해야 하는 근무 수칙, 질의응답 기준, [대수] 풀이법 핵심, 행정 체크리스트를 정리한 공식 매뉴얼입니다.</p>
+      <span class="eyebrow-chip">두각학원 신재훈수학 · 조교 실전 가이드라인</span>
+      <h1>행정 · 클리닉(질답) 조교 온보딩 매뉴얼</h1>
+      <p class="hero-desc">첫 출근 전 숙지해야 하는 기본 태도, 행정, 질답 원칙 등을 정리한 공식 매뉴얼입니다.</p>
 
       <div class="tabs" role="tablist" aria-label="매뉴얼 영역 선택">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="common">
-          <span class="t-main">01 공통 수칙</span>
-          <span class="t-sub">근무 · 복장 · 비상연락</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clinic">
-          <span class="t-main">02 클리닉 조교</span>
-          <span class="t-sub">질의응답 · 대수 풀이법</span>
+          <span class="t-main">01 개요 · 공통</span>
+          <span class="t-sub">핵심 원칙 · 공통 수칙</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="admin">
-          <span class="t-main">03 행정 조교</span>
-          <span class="t-sub">타임라인 · 채점 · 시트</span>
+          <span class="t-main">02 행정 조교</span>
+          <span class="t-sub">소통 · 개강 세팅 · 수업 루틴</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clinic">
+          <span class="t-main">03 클리닉(질답)</span>
+          <span class="t-sub">등하원 · 질답 원칙</span>
         </button>
       </div>
     </header>
 
     <!-- ============================================================ -->
-    <!-- TAB 1: 공통 수칙 -->
+    <!-- TAB 1: 개요 · 공통 수칙 -->
     <!-- ============================================================ -->
     <div class="panel active" id="panel-common">
-      <div class="print-section-banner">PART 1. 공통 근무 수칙</div>
+      <div class="print-section-banner">PART 0. 개요 및 전 조교 공통 수칙</div>
+
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">개요</span>
+              <h2 class="card-title">꼭 부탁드립니다!</h2>
+            </div>
+            <span class="card-sub">모든 업무에 앞서 가장 먼저 기억해 주세요</span>
+          </div>
+          <div class="philosophy-grid">
+            <div class="phil-card">
+              <div class="phil-k">PRINCIPLE 01 · 책임감과 친절함</div>
+              <div class="phil-v">
+                책임감을 가지고,<br>밝고 긍정적인 마음으로 근무해 주세요.
+                <small>학원 실장님, 다른 조교님들, 특히 학생들에게 항상 친절하게 대해 주세요.</small>
+              </div>
+            </div>
+            <div class="phil-card">
+              <div class="phil-k">PRINCIPLE 02 · 속도보다 정확도</div>
+              <div class="phil-v">
+                '빠르게'보다 중요한 것은 '실수가 없는 것'입니다.
+                <small>조금이라도 애매하거나 모르는 부분은 혼자 짐작하지 말고 신재훈T에게 뭐든 편하게 물어보세요.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="sec">
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">01</span>
-              <h2 class="card-title">근무 기본 정보 · 비상 연락망</h2>
+              <h2 class="card-title">근무 기본 정보 · 관리 사이트 접속</h2>
             </div>
             <span class="card-sub">한티역 인근 두각학원</span>
           </div>
           <div class="info-grid">
             <div class="info-tile">
               <div class="k">담당 강사 / 비상 연락처</div>
-              <div class="v">신재훈T · <a href="tel:010-8782-1068">010-8782-1068</a></div>
+              <div class="v">신재훈T · <a class="ext-link" href="tel:010-8782-1068">010-8782-1068</a></div>
             </div>
             <div class="info-tile">
-              <div class="k">출근 기준 시간</div>
-              <div class="v">배정 타임 시작 <b>15분 전</b> 도착 (세팅 완료)</div>
-            </div>
-            <div class="info-tile">
-              <div class="k">식사 지원</div>
-              <div class="v">당일 2개 타임 연속 근무 시 중식/석식 지원 (학원 내 식당)</div>
-            </div>
-            <div class="info-tile">
-              <div class="k">필수 지참물 (해당자)</div>
-              <div class="v">개인 Windows 노트북(Mac 제외) · 충전기 · 필기구</div>
+              <div class="k">행정 · 클리닉 통합 관리 사이트</div>
+              <div class="v">
+                <a class="ext-link" href="https://jaehoonsthm.daechion.com/" target="_blank" rel="noopener noreferrer">jaehoonsthm.daechion.com</a><br>
+                <span style="font-size:12.8px;color:var(--sub);font-weight:600;">ID: 본인 휴대폰 번호 · 초기 PW: 휴대폰 번호 뒷 4자리</span>
+              </div>
             </div>
           </div>
         </div>
@@ -822,17 +1562,153 @@
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">02</span>
-              <h2 class="card-title">전 조교 공통 필수 수칙</h2>
+              <h2 class="card-title">반별 수업 · 클리닉 시간표 및 배정 조교</h2>
             </div>
-            <span class="card-sub">위반 시 경고 및 계약 조기 종료 가능</span>
           </div>
-          <ul class="bul">
-            <li><span class="tag-dark">출결</span> <b>전 회차 무단 결근 및 지각 절대 불가.</b> 불가피한 응급 상황 발생 시 최소 24시간 전(당일 응급 시 즉시) 신재훈T에게 전화로 연락합니다.</li>
-            <li><span class="tag-dark">휴대폰</span> <b>근무 시간 동안 개인 휴대폰 사용을 전면 제한합니다.</b> (무음 보관, 업무용 연락·리포트 작성 외 사용 금지)</li>
-            <li><span class="tag-dark">복장·태도</span> 단정한 복장을 유지하며, 학생에게 항상 존댓말 또는 예의 있는 반말(학년·분위기에 맞춰 일관되게)과 차분한 톤으로 응대합니다.</li>
-            <li><span class="tag-dark">보안</span> 자체 교재·워크북·테스트지·손필기 해설·학생 개인정보(성적/연락처)는 <b>외부 유출, 사진 촬영, 타 학원 공유를 엄격히 금지</b>합니다.</li>
-            <li><span class="tag-dark">소통</span> 학부모님께 직접 문의가 올 경우 임의로 답변하지 않고, <i>"확인 후 선생님께서 직접 연락드리도록 전달하겠습니다"</i>라고 안내한 뒤 신재훈T께 즉시 공유합니다.</li>
-          </ul>
+
+          <div class="schedule-stack">
+            <!-- 대수 기본 -->
+            <div class="class-card">
+              <div class="class-head">
+                <div class="class-title-wrap">
+                  <h3 class="class-name">대수 기본</h3>
+                  <span class="day-pill">월 · 수 · 금</span>
+                </div>
+                <div class="room-wrap">
+                  <span class="room-pill">K관 301호</span>
+                  <span class="room-addr">서울 강남구 도곡로 422</span>
+                </div>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-box admin">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill admin">수업 · 행정</span>
+                      <span class="shift-time">09:00 ~ 12:30</span>
+                    </div>
+                    <span class="shift-count">1명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">김시연</span>
+                  </div>
+                </div>
+                <div class="shift-box clinic">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill clinic">클리닉</span>
+                      <span class="shift-time">13:30 ~ 17:00</span>
+                    </div>
+                    <span class="shift-count">2명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">김나현</span>
+                    <span class="ta-chip">김수겸</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 대수 기본실력 -->
+            <div class="class-card">
+              <div class="class-head">
+                <div class="class-title-wrap">
+                  <h3 class="class-name">대수 기본실력</h3>
+                  <span class="day-pill">월 · 수 · 금</span>
+                </div>
+                <div class="room-wrap">
+                  <span class="room-pill">S관 202호</span>
+                  <span class="room-addr">서울 강남구 도곡로 429</span>
+                </div>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-box admin">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill admin">수업 · 행정</span>
+                      <span class="shift-time">13:30 ~ 17:00</span>
+                    </div>
+                    <span class="shift-count">3명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">김시연</span>
+                    <span class="ta-chip">박서진</span>
+                    <span class="ta-chip">정승원</span>
+                  </div>
+                </div>
+                <div class="shift-box clinic">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill clinic">클리닉</span>
+                      <span class="shift-time">18:30 ~ 21:50</span>
+                    </div>
+                    <span class="shift-count">10명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">김나현</span>
+                    <span class="ta-chip">김현세</span>
+                    <span class="ta-chip">남윤우</span>
+                    <span class="ta-chip">라태현</span>
+                    <span class="ta-chip">신현욱</span>
+                    <span class="ta-chip">예지윤</span>
+                    <span class="ta-chip">이재용</span>
+                    <span class="ta-chip">장현석</span>
+                    <span class="ta-chip">최서진</span>
+                    <span class="ta-chip">한서우</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 미적분1 기본 -->
+            <div class="class-card">
+              <div class="class-head">
+                <div class="class-title-wrap">
+                  <h3 class="class-name">미적분1 기본</h3>
+                  <span class="day-pill">화 · 목</span>
+                </div>
+                <div class="room-wrap">
+                  <span class="room-pill">S관 201호</span>
+                  <span class="room-addr">서울 강남구 도곡로 429</span>
+                </div>
+              </div>
+              <div class="shift-grid">
+                <div class="shift-box admin">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill admin">수업 · 행정</span>
+                      <span class="shift-time">08:30 ~ 12:30</span>
+                    </div>
+                    <span class="shift-count">4명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">곽도윤</span>
+                    <span class="ta-chip">김시연</span>
+                    <span class="ta-chip">박서진</span>
+                    <span class="ta-chip">정승원</span>
+                  </div>
+                </div>
+                <div class="shift-box clinic">
+                  <div class="shift-top">
+                    <div class="shift-role-time">
+                      <span class="role-pill clinic">클리닉</span>
+                      <span class="shift-time">13:30 ~ 17:00</span>
+                    </div>
+                    <span class="shift-count">8명</span>
+                  </div>
+                  <div class="ta-list">
+                    <span class="ta-chip">김수겸</span>
+                    <span class="ta-chip">남윤우</span>
+                    <span class="ta-chip">라태현</span>
+                    <span class="ta-chip">문성빈</span>
+                    <span class="ta-chip">박채은</span>
+                    <span class="ta-chip">여지후</span>
+                    <span class="ta-chip">예지윤</span>
+                    <span class="ta-chip">장현석</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -841,303 +1717,464 @@
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">03</span>
-              <h2 class="card-title">첫 출근 전 온보딩 자가 점검표</h2>
+              <h2 class="card-title">전 조교 공통 근무 수칙</h2>
             </div>
-            <span class="card-sub">체크 상태는 이 기기에 자동 저장됩니다</span>
+            <span class="card-sub">현장 신뢰와 보안을 위한 기본 약속</span>
           </div>
-          <div class="checklist" data-group="common">
-            <label class="chk-item">
-              <input type="checkbox" data-id="c1">
-              <span>두각학원 정확한 건물 위치 및 출근 동선 확인 (시작 15분 전 도착 기준)</span>
-            </label>
-            <label class="chk-item">
-              <input type="checkbox" data-id="c2">
-              <span>신재훈T 연락처(010-8782-1068) 저장 및 단톡방/업무 채널 입장 완료</span>
-            </label>
-            <label class="chk-item">
-              <input type="checkbox" data-id="c3">
-              <span>본인 배정 타임(요일·시간·회차) 및 1월 1일(금) 화목반 일정 최종 확인</span>
-            </label>
-            <label class="chk-item">
-              <input type="checkbox" data-id="c4">
-              <span>[클리닉 조교] 대수/미적분1 사전 제공 해설·풀이법(Playbook) 학습 완료</span>
-            </label>
-            <label class="chk-item">
-              <input type="checkbox" data-id="c5">
-              <span>[행정 조교] 개인 Windows 노트북(한글 HWP · 엑셀 동작) 및 충전기 점검 완료</span>
-            </label>
+          <ul class="bul">
+            <li><span class="tag-dark">출결</span> <b>전 회차 무단 결근 및 지각은 불가합니다.</b><br>불가피한 사정이 생기면 최소 24시간 전(당일 응급 시 즉시) 신재훈T께 전화로 연락해 주세요.</li>
+            <li><span class="tag-dark">휴대폰</span> <b>근무 시간 중 개인 휴대폰 사용은 가급적 자제해 주세요.</b> (무음 보관 권장)<br>특히 학생들이 공부하는 교실 내에서는 사용을 삼가 주시고, 급한 용무는 교실 밖에서 처리해 주세요.</li>
+            <li><span class="tag-dark">복장</span> <b>단정한 복장을 유지해 주세요.</b> 지나치게 편안하거나 과하게 화려한 차림은 피해 주세요.</li>
+            <li><span class="tag-dark">보안</span> 자체 교재·워크북·퀴즈·손필기 해설·학생 개인정보(이름·성적·연락처)는 <b>외부 유출, 사진 촬영, 타 학원 공유를 엄격히 금지</b>하고 있으니 철저히 지켜 주세요.</li>
+            <li><span class="tag-dark">소통</span> 학생·학부모·학원 데스크 문의 중 <b>확실하게 답할 수 있는 기본 안내(강의실 위치, 클리닉 진행 시간 등)는 직접 답변</b>해 주세요.<br>그 외 확실하지 않은 내용은 임의로 답하지 말고 <i>"확인 후 선생님께서 직접 연락드리도록 전달하겠습니다"</i>라고 안내해 주세요.<br>→ <b>바로 전달 가능하면 즉시 공유</b>하고, <b>수업 중이라면 카카오톡으로 먼저 남긴 뒤 쉬는 시간에 직접 전달</b>해 주시면 가장 좋습니다.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: 행정 조교 매뉴얼 -->
+    <!-- ============================================================ -->
+    <div class="panel" id="panel-admin">
+      <div class="print-section-banner">PART 1. 행정 조교 실전 매뉴얼</div>
+
+      <!-- 소통 창구 -->
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">소통</span>
+              <h2 class="card-title">업무별 소통 창구</h2>
+            </div>
+            <span class="card-sub">상황에 따라 알맞은 담당자에게 문의해 주세요</span>
           </div>
-          <div class="chk-footer">
-            <span id="commonProgress">0 / 5 완료</span>
-            <button type="button" class="reset-link" data-reset="common">체크 초기화</button>
+
+          <div class="contact-grid">
+            <div class="contact-tile">
+              <div class="contact-top">
+                <span class="contact-who">학원 실장님 (데스크)</span>
+                <span class="tag-warn">예의!</span>
+              </div>
+              <p>판단 또는 결정이 필요한 영역은 모두 학원 데스크에 문의해 주세요.</p>
+            </div>
+            <div class="contact-tile">
+              <div class="contact-top">
+                <span class="contact-who">학원 조교 · 대리님</span>
+                <span class="tag-warn">예의!</span>
+              </div>
+              <p>출석부, 와이파이, 복사기 연결 오류, 종이 걸림 등 현장 시설·장비 문제를 요청해 주세요.</p>
+            </div>
+            <div class="contact-tile">
+              <div class="contact-top">
+                <span class="contact-who">신재훈T</span>
+                <span class="tag-ok">편하게!</span>
+              </div>
+              <p>강의실·수업 스케줄·클리닉 시간표 등 이미 정해진 내용은 아는 선에서 처리하되, 애매하면 뭐든 편하게 물어봐 주세요. (예의 안 차려도 됨!)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 00. 개강날에 해주셔야 하는 것들 (접기/펼치기) -->
+      <section class="sec">
+        <details class="acc-card">
+          <summary>
+            <div class="card-head-left">
+              <span class="num-badge">00</span>
+              <div>
+                <h2 class="card-title">개강날에 해주셔야 하는 것들</h2>
+                <span class="card-sub">첫날(1회차) 최초 세팅 가이드 · 필요할 때 펼쳐서 확인하세요</span>
+              </div>
+            </div>
+            <span class="acc-toggle">펼치기 / 접기</span>
+          </summary>
+
+          <div class="acc-body">
+            <div class="step-stack">
+              <!-- 개강 1 -->
+              <div class="step-card">
+                <div class="step-card-head">
+                  <span class="step-badge">개강 1</span>
+                  <h3>주교재 1권 · 워크북 1권 · 워크북 해설(프린트 2종) 배부</h3>
+                </div>
+                <p>교재를 수령한 학생 명단을 엑셀 시트에 표시하여 누락·중복 배부가 없도록 관리해 주세요.<br>
+                  <b>(교재를 수령한 학생에게 교재비가 부과되므로, 금전과 직결된 작업인 만큼 오류 없이 정확히 처리하는 것이 매우 중요합니다.)</b>
+                </p>
+              </div>
+
+              <!-- 개강 2 -->
+              <div class="step-card">
+                <div class="step-card-head">
+                  <span class="step-badge">개강 2</span>
+                  <h3>본인 노트북 사용 시 준비물 및 인쇄 설정</h3>
+                </div>
+                <ul class="bul">
+                  <li><b>한글(HWP)</b> : 프로그램이 없다면 출근 전 신재훈T께 요청해 주세요.</li>
+                  <li><b>인쇄 프로그램 · 오답 생성 프로그램</b> : 별도 공유드립니다.</li>
+                  <li><b>폰트</b> : 별도 공유드립니다.</li>
+                  <li><b>인쇄 드라이버 설치</b> : 별도 공유드립니다.</li>
+                </ul>
+                <div class="flow-path" style="margin-top:10px;">
+                  <span class="path-chip">시작</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip">설정</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip">프린터 및 스캐너</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip">프린터 선택</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip">아래 이미지대로 설정 후 [추가(1)...]</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip accent">[확인]</span>
+                </div>
+                <div class="guide-img-wrap">
+                  <img class="guide-img" src="assets/printer-saddle-stitch.png" alt="중철 인쇄 기본 설정 안내 이미지">
+                </div>
+              </div>
+
+              <!-- 개강 3 -->
+              <div class="step-card">
+                <div class="step-card-head">
+                  <span class="step-badge">개강 3</span>
+                  <h3>관리 사이트(daechion) 학생 등록</h3>
+                </div>
+                <div class="flow-path">
+                  <span class="path-chip">좌측 [학생]</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip">우상단 [학생 추가]</span>
+                  <span class="path-arrow">→</span>
+                  <span class="path-chip accent">엑셀 일괄 업로드 또는 한 명만 추가</span>
+                </div>
+                <ul class="bul">
+                  <li><b>다수 일괄 등록</b> : <code>엑셀 파일 다운로드</code> 후 <b>학부모님 전화번호 / 이름 / 학생 전화번호 / 학교명</b>을 정확히 세팅해 업로드합니다.<br>
+                    <span class="tag-warn">주의</span> <b>초기 비밀번호는 미기입</b> 상태로 두세요.
+                  </li>
+                  <li><b>소수 추가 등록</b> : 몇 명만 추가할 때는 <b>[한 명만 추가]</b> 버튼을 눌러 수기 입력하면 간편합니다.</li>
+                </ul>
+              </div>
+
+              <!-- 개강 4 -->
+              <div class="step-card">
+                <div class="step-card-head">
+                  <span class="step-badge">개강 4</span>
+                  <h3>프린터 연결 · OMR 스캔 세팅 · 자료 세팅 연습</h3>
+                </div>
+                <ul class="bul">
+                  <li><b>프린터 연결</b> : 가용 가능한 프린터를 모두 본인 노트북에 연결해 주세요.</li>
+                  <li><b>OMR 스캔 세팅</b> : 노트북 중 <b>절반 정도만</b> 연결해 두면 됩니다.</li>
+                  <li><b>사전 연습</b> : 다음 수업부터 매 회차 배부되는 자료 세팅을 미리 연습해 두시면 좋습니다.</li>
+                </ul>
+
+                <details class="sub-acc">
+                  <summary>
+                    <span>OMR 스캔(복합기 SMB) 노트북 연결 방법</span>
+                    <span class="acc-toggle">펼치기 / 접기</span>
+                  </summary>
+                  <div class="sub-acc-body">
+                    <ol class="num-list">
+                      <li><b>노트북에 스캔 전용 공유 폴더 생성</b> (모든 권한을 열어두는 것이 핵심입니다)<br>
+                        바탕화면이나 C드라이브에 새 폴더를 만듭니다. (이름은 영어로 <code>SCAN</code> 추천)<br>
+                        폴더 우클릭 → <b>[속성]</b> → <b>[공유]</b> 탭 → <b>[고급 공유]</b> 클릭 → <b>'선택한 폴더 공유'</b> 체크 → 아래 <b>[권한]</b> 버튼에서 <code>Everyone</code> 선택 후 <b>'모든 권한'의 '허용'</b> 체크 → 확인을 눌러 모두 닫습니다.
+                      </li>
+                      <li><b>노트북의 IP 주소 확인</b> (복합기가 노트북을 찾아올 주소)<br>
+                        <kbd>Win</kbd> + <kbd>R</kbd>로 실행 창을 띄우고 <code>cmd</code> 입력 → 검은색 명령 프롬프트 창에 <code>ipconfig</code> 입력 후 <kbd>Enter</kbd> → <b>IPv4 주소</b> 항목의 숫자(예: <code>192.168.0.15</code>)를 메모해 둡니다.
+                      </li>
+                      <li><b>복합기 화면에서 목적지(SMB) 추가</b><br>
+                        복합기 터치스크린 메인 화면에서 <b>[스캔 및 송신]</b> → <b>[신규 목적지]</b> (또는 <code>[주소록] &gt; [등록]</code>) → 프로토콜 종류 중 <b>[SMB]</b> (또는 Windows)를 선택합니다.
+                      </li>
+                      <li><b>접속 정보 입력 및 저장</b> (연결 오류가 가장 잦은 구간이므로 정확히 입력)<br>
+                        · <b>호스트명</b> : 2단계에서 메모한 노트북의 IP 주소<br>
+                        · <b>폴더 경로</b> : 1단계에서 만든 폴더 이름 (예: <code>SCAN</code>)<br>
+                        · <b>사용자명 / 암호</b> : 노트북(윈도우)을 켤 때 입력하는 <b>로그인 아이디와 암호</b><br>
+                        모두 입력한 뒤 <b>[확인]</b>을 눌러 주소록에 저장합니다.
+                      </li>
+                    </ol>
+
+                    <div class="callout amber" style="margin-top:12px;">
+                      <strong>💡 문제 해결 (숏컷 팁)</strong><br>
+                      세팅을 마쳤는데 복합기에서 노트북으로 전송 시 <b>'송신 에러'</b>가 난다면 십중팔구 <b>사용자명/암호 문제</b>입니다.<br>
+                      윈도우 로그인 시 4자리 PIN 번호를 쓰시더라도, 복합기 설정 화면의 암호 칸에는 PIN 번호가 아닌 <b>마이크로소프트 계정의 원래 영어/숫자 비밀번호</b>를 입력하셔야 정상적으로 연결됩니다.
+                    </div>
+
+                    <p style="margin-top:10px;font-size:13.5px;color:var(--sub);">
+                      세팅이 끝나면 복합기에 문서를 올리고, <b>[스캔 및 송신]</b> 화면에서 방금 저장한 노트북 아이콘을 눌러 스캔을 시작하시면 됩니다.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 01. 매 수업 루틴 -->
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">01</span>
+              <h2 class="card-title">매 수업 루틴</h2>
+            </div>
+            <span class="card-sub">두 번째 수업부터 매 회차 진행</span>
+          </div>
+
+          <div class="sub-h">1) 매 수업 나가야 하는 자료 2종</div>
+          <div class="deliv-grid cols-2" style="margin-bottom:16px;">
+            <div class="deliv-tile">
+              <div class="deliv-no">ITEM A</div>
+              <h3>워크북</h3>
+              <p>해당 회차 수업 및 과제 진행용 워크북</p>
+            </div>
+            <div class="deliv-tile">
+              <div class="deliv-no">ITEM B</div>
+              <h3>퀴즈 성적표 + 퀴즈 리뷰 + 개별 워크북 오답</h3>
+              <p><b>B 자료를 A(워크북) 사이에 끼워서</b> 배부해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="sub-h">2) 학생 관리는 모두 대치온(<a class="ext-link" href="https://jaehoonsthm.daechion.com/" target="_blank" rel="noopener noreferrer">jaehoonsthm.daechion.com</a>)에서 진행</div>
+          <div class="step-stack" style="margin-bottom:16px;">
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 1</span>
+                <h3>당일 수업 차시 진입 및 출결 일괄 변경</h3>
+              </div>
+              <div class="flow-path">
+                <span class="path-chip">좌측 [강의]</span>
+                <span class="path-arrow">→</span>
+                <span class="path-chip">당일 수업 차시 클릭</span>
+                <span class="path-arrow">→</span>
+                <span class="path-chip">출결 상태 변경</span>
+                <span class="path-arrow">→</span>
+                <span class="path-chip accent">[성적] 탭 클릭</span>
+              </div>
+              <ul class="bul">
+                <li><b>학생 명단이 비어 있을 때</b> : <code>[출석] &gt; 우상단 [학생 추가] &gt; 우상단 [직전 차시에서]</code>를 누르면 한 번에 불러옵니다. (1차시만 개별 검색)</li>
+                <li><b>빠른 일괄 변경 팁</b> : 맨 왼쪽 체크박스를 여러 명 선택한 뒤 <b>현장 / 지각 / 영상 / 보강 / 자료 / 조퇴 / 출튀 / 결석 / 부재 / 퇴원</b>으로 일괄 변경하면 빠릅니다.</li>
+              </ul>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 2</span>
+                <h3>Quiz 답안 입력 및 OMR 자동 채점</h3>
+              </div>
+              <ol class="num-list">
+                <li><b>채점 방식</b> : 객관식·단답형은 OMR 자동 채점, <b>서답형(주관식)은 O/X 칸을 직접 색칠</b>해 주세요.</li>
+                <li><b>복사기 스캔</b> : OMR 용지를 <b>윗면이 보이게</b> 여러 장 한 번에 넣고 복사기 화면에서 <code>스캔 후 송신 &gt; 주소록 &gt; 노트북이름 &gt; START</code>를 누릅니다.</li>
+                <li><b>OMR 업로드</b> : 사이트 <code>퀴즈</code> 항목 아래 <b>[OMR]</b>을 클릭하고 스캔 파일을 드래그 업로드하면 자동 채점됩니다.</li>
+              </ol>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 3</span>
+                <h3>숙제 완성도 기입</h3>
+              </div>
+              <ul class="bul">
+                <li><b>숙제 완성도 기입</b> : 학부모님과의 불필요한 오해·불협화음을 방지하기 위해 <b>실제보다 약간 넉넉하게</b> 기입해 주세요. (물론 지나친 과장은 금지!)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub-h">3) 워크북 오답 입력 (구글 스프레드시트)</div>
+          <div class="step-card">
+            <ul class="bul">
+              <li><b>오답 입력 시트</b> : 워크북 오답은 전용 <a class="ext-link" href="https://docs.google.com/spreadsheets/d/1wJGv1iI2LXQYVTk9u0-msW2yWolQQ0sU9jM9Mc1ycxo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">워크북 오답 구글 스프레드시트 ↗</a>에 입력해 주세요.</li>
+              <li><b>채점 기준</b> : 채점을 안 해온 학생은 직접 채점해 줍니다.<br>
+                <b>안 푼 문제 / 풀었다가 틀린 문제 → 오답 취급</b>, <b>풀었다가 틀리고 다시 맞힌 문제 → 정답 취급</b>합니다.
+              </li>
+            </ul>
           </div>
         </div>
       </section>
     </div>
 
     <!-- ============================================================ -->
-    <!-- TAB 2: 클리닉 조교 매뉴얼 -->
+    <!-- TAB 3: 클리닉(질답) 조교 매뉴얼 -->
     <!-- ============================================================ -->
     <div class="panel" id="panel-clinic">
-      <div class="print-section-banner">PART 2. 클리닉 조교 실전 매뉴얼</div>
+      <div class="print-section-banner">PART 2. 클리닉(질답) 조교 실전 매뉴얼</div>
 
+      <!-- 0. 클리닉 시작 10분 전 브리핑 -->
+      <section class="sec">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">00</span>
+              <h2 class="card-title">클리닉 시작 10분 전 출근 안내</h2>
+            </div>
+            <span class="card-sub">사전 브리핑 진행</span>
+          </div>
+          <div class="callout info">
+            클리닉 시작 10분 전에 그날 클리닉에서 중요하게 다뤄야 할 내용과 설명 방향 등을 간단히 요약·정리해 드릴 예정입니다.<br>
+            <b>원활한 진행을 위해 클리닉 시작 10분 전까지 일찍 출근해 주세요.</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. 대치온 등/하원 기록 -->
       <section class="sec">
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">01</span>
-              <h2 class="card-title">클리닉 운영 원칙 및 역할</h2>
+              <h2 class="card-title">클리닉 등/하원 기록 (daechion)</h2>
             </div>
-            <span class="card-sub">조교 1명당 학생 9명 내외 배정</span>
+            <span class="card-sub">조교 1명당 학생 7~10명 담당</span>
           </div>
-          <ul class="bul">
-            <li><b>핵심 목표</b> : 학생이 해설지를 베끼고 끝내는 것이 아니라, <b>신재훈T 수업 풀이법으로 스스로 식을 세우고 답을 낼 수 있게</b> 만드는 것이 클리닉의 본질입니다.</li>
-            <li><b>담당 업무</b> : 배정 학생 9명 내외의 숙제·교재·퀴즈 질의응답, 오답 재풀이 확인, 클리닉 종료 직후 <b>2분 리포트</b> 제출.</li>
-            <li><b>사전 준비</b> : 숙제·퀴즈의 정답과 해설은 미리 제공됩니다. 특히 <b>[대수] 과목은 아래 신재훈T 풀이법(11선)을 반드시 사전 학습</b>하고 출근해야 합니다. (수능 1등급 실력 기준 30분~1시간 소요)</li>
-            <li><b>시간 배분</b> : 한 학생에게 10분 이상 묶이지 않도록 주의합니다. 길어지는 문항은 핵심 힌트만 주고 스스로 풀 시간을 준 뒤 다른 학생을 순회하세요.</li>
-          </ul>
+
+          <div class="step-stack">
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">등·하원</span>
+                <h3>등원 · 하원 메시지 발송 및 특이사항 기록</h3>
+              </div>
+              <div class="flow-path">
+                <span class="path-chip">좌측 [클리닉]</span>
+                <span class="path-arrow">→</span>
+                <span class="path-chip">해당 세션 학생 명단 추가</span>
+                <span class="path-arrow">→</span>
+                <span class="path-chip accent">상단 [일자별 할 일 관리] 등·하원 발송</span>
+              </div>
+              <ul class="bul">
+                <li>학생이 등원·하원할 때 반드시 <b>등원·하원 메시지</b>를 발송해 주세요.</li>
+                <li>컨디션 이상이나 타 수업 스케줄 등으로 인한 조퇴 요청은 <b>신재훈T께 바로 전달</b>해 주세요.<br>
+                  신재훈T 부재 시에는 우선 조퇴를 승인한 뒤, 아래 두 가지를 꼭 처리해 주세요.
+                  <span style="display:block;margin-top:4px;">① 대치온에서 학부모님께 <b>하원 알림</b> 발송</span>
+                  <span style="display:block;margin-top:3px;">② 이 페이지 맨 아래 <b>[클리닉 2분 리포트]</b>에 사유를 빠짐없이 입력</span>
+                  <span style="display:block;margin-top:5px;font-size:13px;color:var(--sub);">※ 클리닉 2분 리포트는 전달 사항을 간단히 메모해 두었다가 근무 마무리 직전에 작성해 주시면 됩니다.</span>
+                </li>
+                <li>클리닉에 무단으로 빠지거나 중간에 화장실에 가는 척하며 무단 이탈(Run)하는 경우가 간혹 있습니다.<br><b>본인 담당 학생의 출석 및 자리 이탈 여부를 주의 깊게 체크해 주세요.</b></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- 2. 클리닉 시간에 해야 하는 것 -->
       <section class="sec">
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">02</span>
-              <h2 class="card-title">질의응답 4단계 표준 프로토콜</h2>
+              <h2 class="card-title">클리닉 시간에 해야 하는 것</h2>
             </div>
-            <span class="card-sub">정답 바로 풀어주기 금지</span>
+            <span class="card-sub">학생별 진행 순서</span>
           </div>
-          <div class="steps-grid">
-            <div class="step-box">
-              <div class="step-no">STEP 1 · 진단</div>
-              <h3>학생 풀이 흔적부터 확인</h3>
-              <p>질문을 받으면 곧바로 해설하지 말고 <b>"어디까지 해봤어?"</b>를 먼저 물어봅니다. 아예 백지 상태라면 조건 밑줄 긋기와 그래프 개형 그리기부터 시킵니다.</p>
-            </div>
-            <div class="step-box">
-              <div class="step-no">STEP 2 · 연결</div>
-              <h3>신재훈T 풀이법으로 트리거 제시</h3>
-              <p>조교 개인의 대학식·편법 풀이 대신 <b>수업에서 배운 키워드</b>(예: 하지두점, 징검다리, 반갈선 등)를 먼저 떠올리게 유도해 수업과 클리닉의 논리를 100% 일치시킵니다.</p>
-            </div>
-            <div class="step-box">
-              <div class="step-no">STEP 3 · 검증</div>
-              <h3>끝까지 학생 손으로 마무리</h3>
-              <p>핵심 아이디어를 짚어준 뒤 <b>계산 마무리는 반드시 학생이 직접</b> 쓰도록 두고 다음 학생을 순회합니다. 3~5분 뒤 돌아와 정답 도달 여부를 확인합니다.</p>
-            </div>
-            <div class="step-box">
-              <div class="step-no">STEP 4 · 기록</div>
-              <h3>반복 막힘 · 특이사항 메모</h3>
-              <p>같은 개념에서 2회 이상 막히거나 숙제 이행률이 현저히 낮은 학생은 간단히 메모해 두었다가 <b>클리닉 종료 직후 2분 리포트</b>로 보고합니다.</p>
-            </div>
-          </div>
+          <ol class="num-list">
+            <li><b>퀴즈 성적표 + 퀴즈 리뷰 + 개별 워크북 오답</b> : 학생들이 빠짐없이 마무리했는지 직접 확인·검사해 주세요.</li>
+            <li><b>다음 차시 숙제</b> : 위 항목 검사를 마친 뒤 다음 차시 숙제 풀이 및 질의응답을 진행합니다.</li>
+          </ol>
         </div>
       </section>
 
+      <!-- 3. 질답 시 주의할 점 & 모범 멘트 -->
       <section class="sec">
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
               <span class="num-badge">03</span>
-              <h2 class="card-title">[대수] 신재훈T 풀이법 사전 학습 가이드 (핵심 11선)</h2>
+              <h2 class="card-title">질의응답 4대 실전 원칙 · 모범 멘트</h2>
             </div>
-            <span class="card-sub">출근 전 필수 숙지</span>
+            <span class="card-sub">신재훈수학 현장 질답 표준</span>
           </div>
 
-          <div class="callout warn">
-            <strong>⚠️ 교육과정 선행 도구 전면 금지 (필독)</strong><br>
-            <b>[대수]</b> 질의응답 시 <b>미적분1의 도함수(f'(x)), 극대·극소 미분 판정, 적분(∫), 함수 극한(lim), 로피탈 정리</b>를 절대 사용하지 마세요. 모든 최대·최소·교점·넓이는 단조성, 치환 이차식, 대칭·평행이동, 잘라 붙이기로만 지도합니다.
-          </div>
+          <div class="step-stack">
+            <!-- 원칙 1 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">원칙 1</span>
+                <h3>섬세하고 다정한 말투 · 상처 주는 표현 절대 금지</h3>
+                <span class="tag-warn">가장 중요</span>
+              </div>
+              <ul class="bul">
+                <li>사소한 농담이나 무심한 말투에 크게 상처받는 경우(심하면 퇴원)가 의외로 많습니다.<br><b>(특히 여학생의 경우 더더욱 조심해 주세요.)</b></li>
+                <li>학생에게 편한 형·누나/언니·오빠처럼 다정하게 대하되, <b>답답하더라도 조급해하거나 짜증·부정적 뉘앙스는 절대 보이지 말아 주세요.</b></li>
+                <li>우리 수업은 <b>기본반/기본실력반</b>으로 어려운 반이 아닙니다.<br>학생에게 위축되거나 겁먹지 말고, <b>'어른'이자 '선생님'이 학생을 가르친다는 당당한 태도</b>로 지도해 주세요. <span style="color:var(--sub);">(간혹 학생에게 겁먹는 경우가 있습니다.)</span></li>
+              </ul>
+              <div class="script-card bad" style="margin-top:10px;">
+                <span class="sc-lbl">❌ 절대 금지 표현 · 태도 (Don't)</span>
+                "이것도 몰라? ㅋㅋㅋㅋ"<br>
+                한숨 쉬기 · 답답해하는 표정 · 조급하게 재촉하기 · 핀잔 주는 말투
+              </div>
+            </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>코드</th>
-                  <th>풀이 테크닉 명칭</th>
-                  <th>언제 쓰는가 (발동 조건) & 핵심 루틴</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="code-chip">ALG-01</span></td>
-                  <td><b>거듭제곱근 번역 & =N 세팅</b></td>
-                  <td>실수인 n제곱근 → 무조건 <b>xⁿ = a</b> 실근 개수로 번역 ('실수' 빠지면 복소수 n개 주의). 지수·로그 자연수/정수 조건은 무조건 <b>= N</b>으로 두고 지수 역표현·약수 판정.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-02</span></td>
-                  <td><b>대소 비교 3대 원칙 & =k 세팅</b></td>
-                  <td>① 뺄셈 ② 나눗셈(양수일 때 1 비교) ③ 그래프 함숫값 비교. 연쇄 등식 <b>aˣ = bʸ = cᶻ</b>는 무조건 <b>= k</b>로 세팅 후 지수 역수 합·차 합체.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-03</span></td>
-                  <td><b>하지두점 / 하로두점</b></td>
-                  <td>한 지수·로그곡선 위 두 점의 차(Δx, Δy)가 주어지면 <b>점근선으로부터의 거리 비 l : aᵏl</b>로 일차방정식 1줄 처리. 평행이동 두 곡선은 한 곡선으로 옮겨 합체.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-04</span></td>
-                  <td><b>역함수 기하 변환 3종</b></td>
-                  <td>기울기 -1 직선 교점은 <b>y = x 대칭</b>. 평행이동이 어긋난 역함수는 <b>'징검다리'</b>(진짜 역함수) 경유. <b>y = x 대칭 + 축대칭 = 90° 회전</b>(직각이등변 활용).</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-05</span></td>
-                  <td><b>방·부등식 실전 4원칙</b></td>
-                  <td>로그부등식은 작은 쪽에만 붙여 <b>A ≥ B &gt; 0</b> 1줄 통합. <b>aˣ = t &gt; 0</b> 치환 시 <b>α &lt; 0 &lt; β ⇔ 0 &lt; t₁ &lt; 1 &lt; t₂</b>. 격자점은 로그=가로선, 지수=세로선 기준.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-06</span></td>
-                  <td><b>교점 합답형 기하 판독</b></td>
-                  <td>기준점 <b>비교기준 x = c</b> 함숫값 비교, 지저분한 무리수는 중간 <b>'매개수'</b> 끼워넣기, <b>(y₂-y₁)/(x₂-x₁)</b> 기울기 전환, 지수곡선 <b>y₁y₂ → a^(x₁+x₂)</b> 환원.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-07</span></td>
-                  <td><b>적분 없는 넓이 '잘라 붙이기'</b></td>
-                  <td>평행이동된 지수·로그곡선이나 삼각함수 1주기 넓이는 합동 조각을 이동시켜 <b>직사각형·평행사변형(밑변×높이)</b>으로 1줄 계산.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-08</span></td>
-                  <td><b>단위원 통일 판독</b></td>
-                  <td><b>sin = y, cos = x, tan = 기울기</b>로 단위원 1개에서 방·부등식·등분각 대칭 쌍 처리. 삼각비 1개 주어지면 직각삼각형으로 크기 구한 뒤 사분면 부호 부여.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-09</span></td>
-                  <td><b>주기 비율(p) · 반갈선 · 출발!</b></td>
-                  <td>진폭 절반(±1/2|a|) <b>반갈선</b>은 중앙선에서 <b>1/12 p</b>, 극점에서 <b>1/6 p</b>. <b>출발!</b> 지점으로 평행이동 판독. <b>실근 합 = 대칭축×개수</b>, 반주기 합 = 2×중앙선.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-10</span></td>
-                  <td><b>치환 삼각방정식 2단 연동</b></td>
-                  <td>|S|≤1, |C|≤1 범위에서 부호 고정 인수는 즉시 소거, 범위 밖 근 <b>Cut!</b> 실근 개수 f(k)는 <b>y = g(t)</b>와 <b>y = sin x / cos x</b> 2단 그래프 나란히 배치해 판독.</td>
-                </tr>
-                <tr>
-                  <td><span class="code-chip">ALG-11</span></td>
-                  <td><b>삼각함수 각 단축 2종</b></td>
-                  <td>두 각의 차/합 = π/2이면 한쪽을 α로 치환해 각변환 통일(치역 미니 그래프 필수). 양 끝 합 = π/2이면 <b>여각 짝짓기</b>(cos²/sin² 합 = n/2, tan 곱 = 1).</td>
-                </tr>
-              </tbody>
-            </table>
+            <!-- 원칙 2 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">원칙 2</span>
+                <h3>적절한 질문 던지기</h3>
+              </div>
+              <ul class="bul">
+                <li>조교의 설명은 학생 입장에서 지나치게 빠른 경우가 많습니다.<br>특히 이해가 조금 느린 학생에게는 <b>깊은 인내를 가지고 천천히, 생략 없이</b> 설명해 주세요.</li>
+                <li>처음부터 끝(①→⑩)까지 한 번에 쭉 설명하면 학생 머릿속에 전혀 남지 않습니다.<br><b>중간중간 질문을 던지며 진행해야</b> 질문에 답하기 위해 학생 스스로 사고하기 시작합니다.</li>
+                <li>질문에 대한 대답을 들어보면 어느 지점까지 설명해야 할지도 감을 잡을 수 있습니다.<br>설명을 마친 뒤에는 <b>핵심 흐름만 한 번 요약</b>해 주고, <b>최종 답까지 직접 내주는 것은 지양</b>해 주세요.</li>
+                <li>담당 학생들의 수준을 파악해 가며 <b>질문의 난이도와 설명 속도</b>를 조절해 주세요.<br>
+                  <span style="display:block;margin-top:4px;color:var(--sub);">· <b>수감이 좋은 학생</b> : 큰 틀이나 포인트 위주로 유도해도 금방 이해합니다.</span>
+                  <span style="display:block;margin-top:2px;color:var(--sub);">· <b>수감이 약한 학생</b> : 디테일까지 질문해 가며 문제의 끝까지 함께 이끌어 주세요.</span>
+                </li>
+              </ul>
+              <div class="quote-chip-list">
+                <div class="quote-chip">"먼저 (가) 조건을 보면 뭐부터 처리해야겠어?"</div>
+                <div class="quote-chip">"함수가 증가하려면 도함수 가지고 뭘 해야겠어?"</div>
+                <div class="quote-chip">"f(x)가 3사분면을 안 지나려면 누구를 기준으로 생각해 봐야 할까?"</div>
+              </div>
+              <div class="callout info" style="margin-top:10px;">
+                <b>"이해하겠어?"라는 질문만 과하게 반복하는 것은 좋지 않습니다.</b><br>학생의 사고를 끌어내기 위해 <b>'정답'이 있는 질문</b>도 중간중간 꼭 섞어 주세요.
+              </div>
+            </div>
+
+            <!-- 원칙 3 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">원칙 3</span>
+                <h3>즉답이 힘든 질문 대처법 (모범 답안)</h3>
+              </div>
+              <p>풀이가 바로 떠오르지 않는데 학생 옆에 서서 오래 고민하면 학생이 매우 난처해합니다.<br>학생이 원하는 것은 빠른 즉답이 아니라 <b>시간이 조금 걸리더라도 깔끔하고 명쾌한 설명</b>입니다.</p>
+              <div class="callout ok" style="margin-top:9px;">
+                <strong>✅ 모범 답안 멘트</strong><br>
+                <i>"이거 잠깐 고민해 볼 테니까 일단 다음 문제로 넘어갈래? 정리해서 깔끔하게 알려줄게~"</i><br>
+                <span style="font-size:13px;">→ 밀린 다른 학생 질문을 먼저 처리하거나, 해설지를 보고 머릿속에서 완벽히 정리한 뒤 다시 돌아와 설명해 주세요.</span>
+              </div>
+            </div>
+
+            <!-- 원칙 4 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">원칙 4</span>
+                <h3>자리 대기 · 사전 숙지 및 능동적 순회</h3>
+              </div>
+              <ul class="bul">
+                <li>기본적으로 <b>교실 맨 앞줄에 앉아 질문이 있는 학생이 나오면 받아주는 형태</b>로 진행합니다.</li>
+                <li><b>학생들의 질문이 없을 때는 아래 두 가지를 병행해 주세요.</b>
+                  <span style="display:block;margin-top:5px;">① 그날 숙제와 해설지를 참고하여 질문이 예상되는 문제를 미리 공부해 두세요. (해설지가 상당히 친절합니다.)</span>
+                  <span style="display:block;margin-top:5px;">② 스스로 손을 들고 능동적으로 질문하는 학생은 생각보다 많지 않습니다. <b>5~10분에 한 번 정도는 돌아다니며</b> 학생들의 풀이 과정을 살피고 능동적으로 질문을 받아 주세요.</span>
+                </li>
+              </ul>
+              <div class="script-card good" style="margin-top:10px;">
+                <span class="sc-lbl">⭕ 이렇게 먼저 다가가 주세요 (Good)</span>
+                "지금 잘 안되니? 도와줄까?"<br>
+                "이거 좀 어려운 문제인데, 조금만 도와줄까?"
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- 3. 마무리 철학 & 2분 리포트 CTA -->
       <section class="sec">
+        <div class="closing-quote">
+          "학생의 실력 상승과 그 과정에서 느끼는 친절함이 곧 강사의 경쟁력입니다.<br>
+          '친절하고 능동적인' 태도를 꼭 부탁드립니다!"
+        </div>
+
         <div class="cta-box">
           <div>
             <h3>클리닉 종료 직후 · 2분 리포트 작성</h3>
-            <p>퇴근 전 스마트폰으로 공통 질문 문항과 특이 학생(1~3명)만 기록해 주세요. 선생님 시트에 자동 누적됩니다.</p>
+            <p>등·하원 발송은 대치온에서 처리하고, 출결 특이사항·공통 질문 다발 문항·학습 특이사항(1~3명)은 2분 리포트로 빠르게 공유해 주세요.</p>
           </div>
           <a class="cta-btn" href="report.html">클리닉 2분 리포트 열기 →</a>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============================================================ -->
-    <!-- TAB 3: 행정 조교 매뉴얼 -->
-    <!-- ============================================================ -->
-    <div class="panel" id="panel-admin">
-      <div class="print-section-banner">PART 3. 행정 조교 실전 매뉴얼</div>
-
-      <section class="sec">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-head-left">
-              <span class="num-badge">01</span>
-              <h2 class="card-title">타임라인 업무 체크리스트</h2>
-            </div>
-            <span class="card-sub">매일 출근 시 순서대로 점검</span>
-          </div>
-
-          <div class="timeline">
-            <div class="tl-group">
-              <div class="tl-head">
-                <span class="tl-time">시작 15분 전</span>
-                <span class="tl-title">출근 직후 · 수업 세팅</span>
-              </div>
-              <div class="checklist" data-group="admin">
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a1">
-                  <span>Windows 노트북 세팅 및 금일 회차 출석부 · 채점 시트 열기</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a2">
-                  <span>당일 배부할 교재 · 주간 테스트지 · 오답모음/변형모음.ZIP 인쇄 수량 확인 및 책상 세팅</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a3">
-                  <span>학생 등원 출결 체크 (수업 시작 5분 경과 미등원 학생은 명단 정리 후 강사/데스크 보고)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="tl-group">
-              <div class="tl-head">
-                <span class="tl-time">수업 진행 중</span>
-                <span class="tl-title">숙제 검사 · 테스트 채점 · 성적 입력</span>
-              </div>
-              <div class="checklist" data-group="admin">
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a4">
-                  <span>학생 워크북 숙제 이행 여부(완료 / 부분완료 / 미완료) 확인 및 시트 기입</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a5">
-                  <span>주간 테스트지 수거 후 정답지 기준 정확 채점 (부분점수·서술형 기준 모호 시 강사 확인)</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a6">
-                  <span>표준 구글시트에 학생별 문항 정오(O/X) 및 총점 입력 완료 · 오탈자 2차 검수</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="tl-group">
-              <div class="tl-head">
-                <span class="tl-time">종료 직후 ~ 퇴근</span>
-                <span class="tl-title">배부 · 오답 자료 정리 · 인수인계</span>
-              </div>
-              <div class="checklist" data-group="admin">
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a7">
-                  <span>채점 완료된 테스트지 반환 및 클리닉 조교에게 금일 오답 다발 문항 공유</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a8">
-                  <span>결석생 자료(교재·프린트·테스트지) 별도 파일에 이름 표기 후 지정 위치 보관</span>
-                </label>
-                <label class="chk-item">
-                  <input type="checkbox" data-id="a9">
-                  <span>다음 회차 인쇄 필요 수량·비품 부족 여부 확인 후 신재훈T께 마감 보고</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="chk-footer">
-            <span id="adminProgress">0 / 9 완료</span>
-            <button type="button" class="reset-link" data-reset="admin">금일 체크 초기화</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-head-left">
-              <span class="num-badge">02</span>
-              <h2 class="card-title">채점 · 성적 입력 · 문서 작업 기준</h2>
-            </div>
-            <span class="card-sub">정확도 최우선</span>
-          </div>
-          <div class="callout info">
-            <strong>데이터 입력이 정확해야 개인별 오답지·학부모 리포트가 정확합니다.</strong><br>
-            성적 시트 한 칸의 오입력은 학부모님 문자 오류로 직결됩니다. 입력 완료 후 반드시 <b>학생 총점 = 시트 합계</b>가 일치하는지 1회 대조해 주세요.
-          </div>
-          <ul class="bul">
-            <li><b>정오 표기 통일</b> : 표준 시트에서 정해진 기호(예: 정답 <code>O</code> / 오답 <code>X</code> 또는 <code>1/0</code>)를 임의로 바꾸지 말고 그대로 유지합니다.</li>
-            <li><b>동명이인 구분</b> : 동명이인이 있는 경우 반드시 학교명 또는 전화번호 뒷자리(예: <code>김민준(중동)</code>)를 붙여 혼선을 방지합니다.</li>
-            <li><b>결시생 처리</b> : 미응시 학생은 <code>0</code>점이 아니라 <b>빈칸 또는 <code>결시</code></b>로 기입해 반 평균·문항 정답률이 왜곡되지 않게 합니다.</li>
-            <li><b>파일명 규칙</b> : HWP·엑셀·PDF 수정본 저장 시 원본을 덮어쓰지 말고 날짜·버전을 붙입니다. (예: <code>260106_대수_2회차_성적표_v1.xlsx</code>)</li>
-            <li><b>개인정보 보호</b> : 작업 완료 후 공용 PC나 학원 프린터에 학생 성적표가 방치되지 않도록 즉시 회수·삭제합니다.</li>
-          </ul>
         </div>
       </section>
     </div>
@@ -1147,8 +2184,8 @@
     const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
     const panels = {
       common: document.getElementById("panel-common"),
-      clinic: document.getElementById("panel-clinic"),
-      admin: document.getElementById("panel-admin")
+      admin: document.getElementById("panel-admin"),
+      clinic: document.getElementById("panel-clinic")
     };
 
     function activateTab(tabKey, syncUrl = true) {
@@ -1177,7 +2214,7 @@
       btn.addEventListener("click", () => activateTab(btn.dataset.tab, true));
     });
 
-    // URL 파라미터 (?role=clinic 또는 ?role=admin) 지원
+    // URL 파라미터 (?role=admin 또는 ?role=clinic) 지원
     const initialRole = (new URLSearchParams(window.location.search).get("role") || "").toLowerCase();
     activateTab(panels[initialRole] ? initialRole : "common", false);
 
@@ -1194,7 +2231,7 @@
     });
 
     // 체크리스트 localStorage 저장
-    const STORAGE_KEY = "dugak_ta_manual_checks_v1";
+    const STORAGE_KEY = "dugak_ta_manual_checks_v2";
     let savedChecks = {};
     try {
       savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -1242,7 +2279,6 @@
       });
     });
 
-    updateGroupProgress("common");
     updateGroupProgress("admin");
   </script>
 </body>
