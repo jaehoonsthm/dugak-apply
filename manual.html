@@ -1302,6 +1302,121 @@
       height: auto;
       border-radius: 6px;
       margin: 0 auto;
+      cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+
+    .guide-img:hover {
+      opacity: 0.95;
+    }
+
+    .guide-img-wrap.wide .guide-img {
+      max-width: 100%;
+    }
+
+    .guide-img-cap {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--sub);
+      flex-wrap: wrap;
+    }
+
+    .guide-img-cap .zoom-hint {
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Quick troubleshoot table */
+    .trouble-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+
+    .trouble-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .trouble-table th,
+    .trouble-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .trouble-table th {
+      background: var(--surface);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .trouble-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .trouble-table td:first-child {
+      font-weight: 700;
+      color: #991B1B;
+      width: 34%;
+    }
+
+    /* Lightbox modal for zooming guide screenshots */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+
+    .img-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media print {
+      .img-lightbox,
+      .guide-img-cap .zoom-hint {
+        display: none !important;
+      }
     }
 
     .deliv-grid.cols-2 {
@@ -1986,7 +2101,163 @@
               <li><b>채점 기준</b> : 채점을 안 해온 학생은 직접 채점해 줍니다.<br>
                 <b>안 푼 문제 / 풀었다가 틀린 문제 → 오답 취급</b>, <b>풀었다가 틀리고 다시 맞힌 문제 → 정답 취급</b>합니다.
               </li>
+              <li><b>오답 문제지 제작</b> : 시트 입력이 끝나면 바로 아래 <a class="ext-link" href="#wrong-answer-gen">02 워크북 오답 문제지 생성 가이드 ↓</a> 순서대로 학생별 오답지를 생성·인쇄합니다.</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 워크북 오답 문제지 생성 가이드 (#오답문제지_생성기) -->
+      <section class="sec" id="wrong-answer-gen">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="num-badge">02</span>
+              <h2 class="card-title">워크북 오답 문제지 생성 가이드</h2>
+            </div>
+            <span class="card-sub">#오답문제지_생성기 v3.3 · 기본형</span>
+          </div>
+
+          <div class="flow-path">
+            <span class="path-chip">① 구글 시트 입력</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">② 이름·번호 복사</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">③ 생성기 Ctrl+V</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">④ 설정·사전 점검</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip accent">⑤ 생성·인쇄 → 시트 하늘색 완료 표시</span>
+          </div>
+
+          <div class="step-stack">
+            <!-- STEP 1 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 1</span>
+                <h3>구글 시트에 오답 입력 후 복사하기</h3>
+              </div>
+              <ol class="num-list">
+                <li><a class="ext-link" href="https://docs.google.com/spreadsheets/d/1wJGv1iI2LXQYVTk9u0-msW2yWolQQ0sU9jM9Mc1ycxo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">27년 겨울 워크북 오답 관리 시트 ↗</a>를 열고, 하단에서 담당 반 탭(<code>월수금오전</code> · <code>월수금오후</code> · <code>화목오전</code>)을 선택합니다.</li>
+                <li>해당 회차 열(<code>B열 2회차</code> ~ <code>L열 12회차</code>)에 학생별 오답 번호를 <b>쉼표(,)로 구분해 개별 입력</b>합니다.<br>
+                  <span style="font-size:13px;color:var(--sub);">예) <code>14, 37, 82, 119</code> — <code>8-12</code> 같은 범위 표기는 시트 우측 자동 오답 순위표 집계가 깨지므로 사용하지 마세요.</span>
+                </li>
+                <li><b>복사 요령</b> : <code>2회차(B열)</code>는 <code>A열(학생)+B열</code>을 한 번에 드래그 복사하면 됩니다. <b><code>3회차(C열)</code> 이후부터는</b> <code>A열(이름)</code>을 먼저 복사해 생성기에 붙여넣은 뒤, 해당 회차 열을 따로 복사해 <code>오답 번호</code> 열에 붙여넣는 것이 가장 안전합니다.</li>
+              </ol>
+              <div class="guide-img-wrap wide">
+                <img class="guide-img" src="assets/guide-wrong-sheet.png" alt="구글 스프레드시트 오답 입력 및 색상 완료 표시 안내">
+                <div class="guide-img-cap">
+                  <span>구글 시트 반별 탭 · 쉼표 입력 · N열~ 자동 순위표 수정 금지 · 완료 시 하늘색(#D3E3FF)</span>
+                  <span class="zoom-hint">🔍 클릭하면 크게 보기</span>
+                </div>
+              </div>
+              <div class="callout amber" style="margin-top:10px;">
+                <strong>⚠️ 우측 N열~ 오답 순위표는 자동 수식 영역입니다.</strong> 절대 지우거나 직접 수정하지 마세요.
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 2</span>
+                <h3>#오답문제지_생성기 실행 · 워크북과 명단 넣기</h3>
+              </div>
+              <ol class="num-list">
+                <li>바탕화면 <code>프로그램 &gt; #오답문제지_생성기</code> 폴더에서 <b><code>실행.bat</code>을 일반 더블클릭</b>해 실행합니다.<br>
+                  <span style="font-size:13px;color:var(--sub);">※ '관리자 권한으로 실행' 금지! 함께 뜨는 검은 명령 창은 작업이 끝날 때까지 닫지 마세요.</span>
+                </li>
+                <li>상단 탭이 <b><code>[기본형]</code></b>으로 선택되어 있는지 확인합니다.</li>
+                <li><b>워크북 한글 파일</b> 카드 위로 해당 워크북 <code>.hwp</code> 파일을 끌어다 놓거나 <code>찾아보기</code>로 선택합니다. 아래에 초록색 <b><code>분석 완료 · 총 ○○문항</code></b>이 뜨면 정상입니다.</li>
+                <li><b>학생 · 오답 번호</b> 표에서 <code>학생 이름</code> 첫 칸(1행)을 클릭한 뒤 <b><code>Ctrl+V</code></b>로 붙여넣습니다. (필요 시 <code>표 비우기</code>로 이전 회차 내용을 먼저 지우세요.)</li>
+              </ol>
+              <div class="guide-img-wrap wide">
+                <img class="guide-img" src="assets/guide-gen-main.png" alt="오답문제지 생성기 기본형 메인 화면 안내">
+                <div class="guide-img-cap">
+                  <span>① [기본형] 탭 → ② 워크북 .hwp 분석 완료 → ③ 학생·오답 번호 Ctrl+V → ④ 사전 점검 확인</span>
+                  <span class="zoom-hint">🔍 클릭하면 크게 보기</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 3</span>
+                <h3>우측 고정 설정값 확인 (최초 1회 · 자동 저장)</h3>
+              </div>
+              <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-soft);">우측 3개 설정 카드는 한 번 맞춰두면 다음 실행 때 자동으로 불러옵니다. 매 회차 바꿀 항목은 <b><code>기본 설정 &gt; 파일 이름</code> 앞부분(예: <code>대수1권_3회차오답</code>)</b>뿐입니다.</p>
+              <ul class="bul">
+                <li><b>기본 설정</b> : 틀 파일 <code>오답모음_틀.hwp</code> · 저장 폴더 <code>오답문제지_결과</code> 그대로 유지, <code>파일 이름</code> 앞부분만 회차에 맞게 변경 (<code>_학생이름.hwp</code>는 자동 생성)</li>
+                <li><b>출처 표시</b> : 토글 <b>켬</b> · 형식 <code>[워크북 #번]</code> 유지 (미리보기 <code>[워크북 7번]</code> 확인)</li>
+                <li><b>배치 · 정답</b> : <b>스마트 배치 (추천)</b> · <b>빠른 정답 페이지 자동 생성</b> 체크(켬) · <b>정답과 풀이(미주)에 상세 해설까지 유지</b> 체크(켬)</li>
+              </ul>
+              <div class="guide-img-wrap wide">
+                <img class="guide-img" src="assets/guide-gen-settings.png" alt="오답문제지 생성기 우측 3개 설정 카드 고정 기준">
+                <div class="guide-img-cap">
+                  <span>우측 설정 패널 고정 기준: ① 기본 설정 · ② 출처 표시(켬) · ③ 배치·정답(스마트 배치·빠른 정답·해설 유지)</span>
+                  <span class="zoom-hint">🔍 클릭하면 크게 보기</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <span class="step-badge">STEP 4</span>
+                <h3>사전 점검 · 생성 실행 · 인쇄 및 시트 완료 표시</h3>
+              </div>
+              <ol class="num-list">
+                <li><b>사전 점검 확인</b> : 우측 <code>사전 점검</code>에 빨간 <code>오류</code>가 있으면 시작 버튼이 잠깁니다. <b>오류 줄을 클릭하면 문제가 있는 칸으로 바로 이동</b>하니 오타를 고쳐 오류 0건으로 만든 뒤 진행하세요.</li>
+                <li><b>생성 시작</b> : 파란 <b><code>[오답 문제지 생성 시작]</code></b> 버튼을 누릅니다. 작업이 끝나면 <code>오답문제지_결과</code> 폴더가 자동으로 열립니다.</li>
+                <li><b>인쇄 및 시트 완료 표시</b> : 생성된 학생별 <code>.hwp</code> 파일을 인쇄·배부한 뒤, 구글 시트로 돌아가 완료한 회차 칸을 <b>하늘색(<code>#D3E3FF</code>)</b>으로 채워 중복 작업을 방지합니다.</li>
+              </ol>
+              <div class="guide-img-wrap wide">
+                <img class="guide-img" src="assets/guide-gen-precheck-run.png" alt="사전 점검 오류 확인 및 수정 후 생성 시작 안내">
+                <div class="guide-img-cap">
+                  <span>사전 점검 오류 클릭 → 빨간 테두리 칸 수정 → 오류 0건 시 [생성 시작] 활성화</span>
+                  <span class="zoom-hint">🔍 클릭하면 크게 보기</span>
+                </div>
+              </div>
+
+              <div class="callout warn" style="margin-top:10px;">
+                <strong>🚫 생성 중 절대 금지 2가지</strong><br>
+                ① 작업이 돌아가는 동안 다른 프로그램에서 <b><code>Ctrl+C</code>(복사)를 누르지 마세요.</b> (한글 복사·붙여넣기 클립보드가 꼬입니다.)<br>
+                ② 뒤에 떠 있는 <b>검은 명령 창(실행.bat)과 작업 중인 한글 창을 강제로 닫지 마세요.</b>
+              </div>
+
+              <div class="trouble-wrap">
+                <table class="trouble-table">
+                  <thead>
+                    <tr>
+                      <th>자주 겪는 오류 상황</th>
+                      <th>3초 해결 방법</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>워크북에 없는 번호 (예: 375)</td>
+                      <td>사전 점검 오류 줄을 클릭해 이동한 뒤 오타 번호를 수정합니다.</td>
+                    </tr>
+                    <tr>
+                      <td>결과 파일이 한글에 열려 있음</td>
+                      <td>이전에 열어둔 결과 <code>.hwp</code> 창을 닫고 <code>다시 점검</code>을 누릅니다.</td>
+                    </tr>
+                    <tr>
+                      <td>학생 이름 중복 / 빈 칸 오류</td>
+                      <td>동명이인은 <code>김민준A</code>처럼 구분하고, 오답이 없는 행은 비워 둡니다.</td>
+                    </tr>
+                    <tr>
+                      <td>워크북이 .hwpx 파일일 때</td>
+                      <td>한글에서 <code>다른 이름으로 저장 &gt; 한글 문서(*.hwp)</code>로 저장 후 넣습니다.</td>
+                    </tr>
+                    <tr>
+                      <td>작업 중 실수로 Ctrl+C 누름</td>
+                      <td>생성 완료 후 해당 학생 결과 파일만 열어 문항 누락 여부를 확인·재생성합니다.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2282,6 +2553,27 @@
     });
 
     updateGroupProgress("admin");
+
+    // 가이드 이미지 클릭 확대(라이트박스)
+    const lb = document.createElement("div");
+    lb.className = "img-lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = '<button type="button" class="img-lightbox-close" aria-label="닫기">닫기 ✕</button><img alt="">';
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector("img");
+    const closeLb = () => lb.classList.remove("open");
+    lb.addEventListener("click", closeLb);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLb();
+    });
+    document.querySelectorAll(".guide-img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || "";
+        lb.classList.add("open");
+      });
+    });
   </script>
 </body>
 </html>
